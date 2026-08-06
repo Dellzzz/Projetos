@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática 9º ano · Distância entre Pontos e Vistas Ortogonais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#7d0d12;--vermelho:#d11f27;--vermelho-vivo:#ef3b3b;--rosa:#ffe6e6;--rosa-forte:#ffd0d0;--papel:#fff7f6;--branco:#fff;--tinta:#2c2120;--tinta-suave:#8a6f6d;--linha:#f0d3d3;--grade:rgba(209,31,39,.06);--verde:#1f9d55;--laranja:#e08b00;--sombra:0 10px 30px rgba(125,13,18,.10);--sombra-sm:0 4px 14px rgba(125,13,18,.08);--r:18px;--r-sm:12px;}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.65;background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);background-size:26px 26px;}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.topo{position:sticky;top:0;z-index:50;background:rgba(255,247,246,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:700;color:var(--vinho);font-size:1.15rem}
+.logo .n{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--vermelho);color:#fff;box-shadow:var(--sombra-sm)}
+.menu{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.menu a{font-size:.9rem;font-weight:700;color:var(--tinta-suave);text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
+.menu a:hover,.menu a.on{color:var(--vinho);background:var(--rosa)}
+.hero{padding:56px 0 26px}
+.eyebrow{display:inline-block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--vermelho);background:var(--rosa);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);color:var(--vinho);margin:18px 0 10px}
+.hero p.lead{font-size:1.12rem;color:var(--tinta-suave);max-width:64ch;font-weight:600}
+.prof{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:#fff;border:1px solid var(--linha);padding:8px 15px 8px 8px;border-radius:999px;box-shadow:var(--sombra-sm);font-weight:800;color:var(--vinho)}
+.prof .av{width:32px;height:32px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-size:.9rem}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.92rem;color:var(--tinta);box-shadow:var(--sombra-sm)}
+.chip b{color:var(--vermelho)}
+.bloco{padding:34px 0 12px}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.num{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(150deg,var(--vermelho),var(--vinho));color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:1.3rem;box-shadow:var(--sombra-sm)}
+.ttl{font-size:clamp(1.3rem,3.2vw,1.8rem);color:var(--vinho)}
+.card{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:22px;box-shadow:var(--sombra);margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{font-size:1.12rem;color:var(--vinho);display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.tag{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--vermelho);padding:3px 9px;border-radius:999px}
+p{margin:.5em 0}strong{color:var(--vinho)}
+.formula{background:linear-gradient(150deg,var(--vinho),#5c090d);color:#fff;border-radius:var(--r-sm);padding:14px 18px;font-family:'Fredoka';font-size:1.15rem;text-align:center;margin:12px 0}
+.formula small{display:block;font-family:'Nunito';font-weight:600;opacity:.85;font-size:.8rem;margin-top:4px}
+.nota{background:var(--rosa);border-left:5px solid var(--vermelho);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:13px 16px;margin:14px 0}
+.nota b{color:var(--vinho)}
+.macete{background:linear-gradient(150deg,#fff,var(--rosa));border:2px dashed var(--vermelho);border-radius:var(--r-sm);padding:15px 18px;margin:15px 0;position:relative}
+.macete .lbl{position:absolute;top:-12px;left:16px;background:var(--vermelho);color:#fff;font-family:'Fredoka';font-size:.82rem;padding:2px 12px;border-radius:999px;box-shadow:var(--sombra-sm)}
+.macete p{margin:.35em 0}
+.ex{background:#fffdfd;border:1px solid var(--linha);border-radius:var(--r-sm);padding:14px 16px;margin:12px 0}
+.ex .tt{font-weight:800;color:var(--vinho);margin-bottom:6px}
+.passo{padding:3px 0 3px 22px;position:relative}.passo::before{content:"\270e";position:absolute;left:0;color:var(--vermelho)}
+.res{margin-top:8px;background:var(--vinho);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800;display:inline-block}
+.tool{background:linear-gradient(160deg,#fff,#fff9f9);border:1px solid var(--rosa-forte);border-radius:var(--r);padding:20px;box-shadow:var(--sombra);margin:16px 0}
+.tool h4{font-family:'Fredoka';color:var(--vinho);font-size:1.1rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tool .sub{color:var(--tinta-suave);font-size:.9rem;font-weight:600;margin-bottom:14px}
+.campo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.campo label{font-weight:700;color:var(--vinho)}
+input[type=number]{font-family:'Fredoka';font-size:1.05rem;width:76px;padding:8px 10px;border:2px solid var(--linha);border-radius:10px;background:#fff;color:var(--tinta);text-align:center}
+input[type=number]:focus{outline:none;border-color:var(--vermelho)}
+.btn{font-family:'Fredoka';font-size:.95rem;font-weight:600;background:var(--vermelho);color:#fff;border:none;padding:9px 15px;border-radius:11px;cursor:pointer;box-shadow:var(--sombra-sm);transition:.15s}
+.btn:hover{background:var(--vermelho-vivo);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--vinho);border:2px solid var(--linha)}
+.btn.ghost:hover{border-color:var(--vermelho);background:var(--rosa)}
+.btn.sel{background:var(--vinho)}
+.saida{margin-top:14px;background:#fff;border:1px dashed var(--rosa-forte);border-radius:var(--r-sm);padding:14px 16px;min-height:20px}
+.plot-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.fig{text-align:center;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:6px}
+.modo-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.views{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.vbox{text-align:center}
+.vbox .vt{font-family:'Fredoka';color:var(--vinho);font-size:.92rem;margin-bottom:4px}
+.vbox.hl{outline:3px solid var(--laranja);border-radius:12px;padding:4px}
+.quiz .fb{margin-top:10px;font-weight:800;min-height:22px}.quiz .fb.ok{color:var(--verde)}.quiz .fb.no{color:var(--vermelho)}
+.placar{font-weight:800;color:var(--vinho);margin-top:8px}
+.rodape{margin-top:40px;background:var(--vinho);color:#fff}
+.rodape .wrap{padding:30px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.rodape b{font-family:'Fredoka'}.rodape .tags{display:flex;gap:8px;flex-wrap:wrap}
+.rodape .tags span{background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s cubic-bezier(.2,.7,.2,1)}.reveal.vis{opacity:1;transform:none}
+@media (max-width:820px){.plot-wrap,.grid2{grid-template-columns:1fr}.menu a{padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <div class="logo"><span class="n">9º</span> Caderno de Matemática</div>
+  <nav class="menu"><a href="#distancia">Distância entre Pontos</a><a href="#vistas">Vistas Ortogonais</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Matemática · 9º ano</span>
+  <h1>Distância entre Pontos e Vistas Ortogonais</h1>
+  <p class="lead">Aprenda a medir a distância entre dois pontos no plano cartesiano (é Pitágoras disfarçado!) e a "achatar" figuras 3D em suas vistas de frente, de cima e de lado.</p>
+  <div class="prof"><span class="av">JL</span> Prof. Jardel A. Leite</div>
+  <div class="chips"><span class="chip"><b>1.</b> Distância no plano</span><span class="chip"><b>2.</b> Vistas ortogonais</span></div>
+</div></section>
+
+<!-- 1. DISTÂNCIA -->
+<section class="bloco" id="distancia"><div class="wrap">
+  <div class="cab reveal"><span class="num">1</span><h2 class="ttl">Distância entre Pontos no Plano Cartesiano</h2></div>
+  <div class="card reveal">
+    <p>No plano cartesiano, cada ponto tem duas coordenadas: <strong>(x, y)</strong> — a abscissa (x) e a ordenada (y). Para medir a distância entre dois pontos <strong>A(x₁, y₁)</strong> e <strong>B(x₂, y₂)</strong>, usamos:</p>
+    <div class="formula">d = &radic;[ (x₂ − x₁)² + (y₂ − y₁)² ]<small>d = distância entre A e B</small></div>
+    <div class="macete"><span class="lbl">★ Macete: é Pitágoras!</span>
+      <p>Ligue A a B e forme um <strong>triângulo retângulo</strong>: um cateto é a diferença dos <strong>x</strong> (horizontal, Δx) e o outro é a diferença dos <strong>y</strong> (vertical, Δy). A distância é a <strong>hipotenusa</strong>!</p>
+      <p>d² = Δx² + Δy² &nbsp;→&nbsp; <strong>d = √(Δx² + Δy²)</strong></p>
+    </div>
+    <div class="nota"><b>Casos rápidos:</b> se os pontos têm o <b>mesmo y</b> (na horizontal), a distância é só |Δx|. Se têm o <b>mesmo x</b> (na vertical), é só |Δy|.</div>
+  </div>
+
+  <div class="tool reveal">
+    <h4>📍 Plotador de distância</h4>
+    <p class="sub">Digite as coordenadas de A e B. Veja o triângulo retângulo se formar e a distância ser calculada.</p>
+    <div class="campo">
+      <label>A (</label><input type="number" id="ax" value="1"><label>,</label><input type="number" id="ay" value="2"><label>)</label>
+      &nbsp;&nbsp;<label>B (</label><input type="number" id="bx" value="4"><label>,</label><input type="number" id="by" value="6"><label>)</label>
+    </div>
+    <div class="plot-wrap">
+      <div class="fig" id="pl-fig"></div>
+      <div><div class="saida" id="pl-out"></div></div>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="mini"><span class="tag">Treine</span> Exemplos resolvidos</div>
+    <div class="grid2">
+      <div class="ex"><div class="tt">✎ A(1, 2) e B(4, 6)</div>
+        <div class="passo">Δx = 4 − 1 = 3 &nbsp;·&nbsp; Δy = 6 − 2 = 4</div>
+        <div class="passo">d = √(3² + 4²) = √(9 + 16) = √25</div>
+        <span class="res">d = 5</span></div>
+      <div class="ex"><div class="tt">✎ A(−2, 1) e B(3, 1)</div>
+        <div class="passo">Mesmo y → distância na horizontal</div>
+        <div class="passo">d = |3 − (−2)| = |5|</div>
+        <span class="res">d = 5</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2. VISTAS -->
+<section class="bloco" id="vistas"><div class="wrap">
+  <div class="cab reveal"><span class="num">2</span><h2 class="ttl">Vistas Ortogonais de Figuras Espaciais</h2></div>
+  <div class="card reveal">
+    <p>Para representar um objeto 3D no papel (como fazem engenheiros e arquitetos), usamos <strong>vistas ortogonais</strong>: olhamos o objeto de frente, de cima e de lado, desenhando o que enxergamos em cada direção — sem a profundidade.</p>
+    <div class="grid2">
+      <div class="ex"><div class="tt">As três vistas principais</div>
+        <ul style="list-style:none;margin:4px 0">
+          <li style="padding:4px 0 4px 24px;position:relative"><span style="position:absolute;left:0;color:var(--vermelho);font-weight:800">→</span> <strong>Frontal</strong> — olhando de frente (largura × altura).</li>
+          <li style="padding:4px 0 4px 24px;position:relative"><span style="position:absolute;left:0;color:var(--vermelho);font-weight:800">→</span> <strong>Superior</strong> (planta) — olhando de cima (largura × profundidade).</li>
+          <li style="padding:4px 0 4px 24px;position:relative"><span style="position:absolute;left:0;color:var(--vermelho);font-weight:800">→</span> <strong>Lateral</strong> — olhando do lado (profundidade × altura).</li>
+        </ul>
+      </div>
+      <div class="ex"><div class="tt">Como desenhar</div>
+        <p>Imagine "achatar" o objeto contra uma parede em cada direção. Cada quadradinho que aparece naquela direção fica preenchido — a profundidade sempre "desaparece".</p>
+      </div>
+    </div>
+    <div class="macete"><span class="lbl">★ Macete</span>
+      <p><strong>Frontal:</strong> de frente. &nbsp; <strong>Superior:</strong> de cima (é a "planta"). &nbsp; <strong>Lateral:</strong> do lado.</p>
+      <p>Cada vista mostra só <strong>2 dimensões</strong>; a terceira (a profundidade daquela direção) fica escondida.</p>
+    </div>
+  </div>
+
+  <div class="tool reveal">
+    <h4>🧊 Explorador de vistas</h4>
+    <p class="sub">Escolha uma figura de cubinhos e veja suas três vistas. Clique em uma vista para ver de onde se olha.</p>
+    <div class="modo-btns" id="vs-figs"></div>
+    <div class="fig" id="vs-3d" style="max-width:320px;margin:0 auto"></div>
+    <div class="views" id="vs-views"></div>
+    <div class="saida" id="vs-msg" style="text-align:center;font-weight:700">Clique em "Frontal", "Superior" ou "Lateral" para entender cada vista.</div>
+    <div class="modo-btns" style="justify-content:center;margin-top:8px">
+      <button class="btn" data-v="0">Frontal</button>
+      <button class="btn" data-v="1">Superior</button>
+      <button class="btn" data-v="2">Lateral</button>
+    </div>
+  </div>
+
+  <div class="tool reveal">
+    <h4>🎯 Quiz: que vista é essa?</h4>
+    <p class="sub">Observe a figura e a vista destacada e diga qual das três ela representa.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center">
+      <div class="fig" id="qz-3d" style="max-width:220px"></div>
+      <div class="vbox"><div class="vt">Esta vista é...?</div><div id="qz-view"></div></div>
+    </div>
+    <div class="modo-btns" style="justify-content:center;margin-top:10px">
+      <button class="btn" id="qz-f">Frontal</button><button class="btn ghost" id="qz-s">Superior</button><button class="btn ghost" id="qz-l">Lateral</button>
+      <button class="btn ghost" id="qz-next" style="display:none">Próxima →</button>
+    </div>
+    <div class="quiz"><div class="fb" id="qz-fb" style="text-align:center"></div><div class="placar" id="qz-score" style="text-align:center"></div></div>
+  </div>
+</div></section>
+
+<section class="bloco"><div class="wrap"><div class="card reveal" style="background:linear-gradient(160deg,#fff,var(--rosa))">
+  <div class="mini"><span class="tag">Leve para a prova</span> Em 30 segundos</div>
+  <ul style="list-style:none;margin:6px 0">
+    <li style="padding:5px 0 5px 26px;position:relative"><span style="position:absolute;left:0;color:var(--vermelho);font-weight:800">→</span> <strong>Distância:</strong> d = √(Δx² + Δy²) — é a hipotenusa de um triângulo retângulo (Pitágoras!).</li>
+    <li style="padding:5px 0 5px 26px;position:relative"><span style="position:absolute;left:0;color:var(--vermelho);font-weight:800">→</span> Mesma linha (y igual) ou mesma coluna (x igual)? A distância é só a diferença que sobra.</li>
+    <li style="padding:5px 0 5px 26px;position:relative"><span style="position:absolute;left:0;color:var(--vermelho);font-weight:800">→</span> <strong>Vistas:</strong> frontal (de frente), superior/planta (de cima), lateral (do lado) — cada uma mostra 2 dimensões.</li>
+  </ul>
+</div></div></section>
+
+<footer class="rodape"><div class="wrap">
+  <div><b>Prof. Jardel A. Leite</b> · Matemática — 9º ano</div>
+  <div class="tags"><span>Plano Cartesiano</span><span>Distância</span><span>Vistas Ortogonais</span></div>
+</div></footer>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function fmt(x){return (Math.round(x*100)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});}
+
+  /* ---------- Plotador de distância ---------- */
+  function plot(){
+    var ax=parseInt($('ax').value,10),ay=parseInt($('ay').value,10),bx=parseInt($('bx').value,10),by=parseInt($('by').value,10);
+    if([ax,ay,bx,by].some(isNaN)){return;}
+    var lo=-7,hi=7,u=18,ox=150,oy=150;
+    function sx(x){return ox+x*u;} function sy(y){return oy-y*u;}
+    var s='<svg viewBox="0 0 300 300" width="100%" style="max-width:320px">';
+    // grade
+    for(var g=lo;g<=hi;g++){
+      s+='<line x1="'+sx(g)+'" y1="'+sy(lo)+'" x2="'+sx(g)+'" y2="'+sy(hi)+'" stroke="#f4dede" stroke-width="1"/>';
+      s+='<line x1="'+sx(lo)+'" y1="'+sy(g)+'" x2="'+sx(hi)+'" y2="'+sy(g)+'" stroke="#f4dede" stroke-width="1"/>';
+    }
+    // eixos
+    s+='<line x1="'+sx(lo)+'" y1="'+sy(0)+'" x2="'+sx(hi)+'" y2="'+sy(0)+'" stroke="#7d0d12" stroke-width="2"/>';
+    s+='<line x1="'+sx(0)+'" y1="'+sy(lo)+'" x2="'+sx(0)+'" y2="'+sy(hi)+'" stroke="#7d0d12" stroke-width="2"/>';
+    s+='<text x="'+sx(hi)+'" y="'+(sy(0)-6)+'" text-anchor="end" font-family="Fredoka" font-size="12" fill="#7d0d12">x</text>';
+    s+='<text x="'+(sx(0)+8)+'" y="'+(sy(hi)+10)+'" font-family="Fredoka" font-size="12" fill="#7d0d12">y</text>';
+    // triângulo retângulo (catetos tracejados) com vértice reto em C(bx,ay)
+    s+='<line x1="'+sx(ax)+'" y1="'+sy(ay)+'" x2="'+sx(bx)+'" y2="'+sy(ay)+'" stroke="#e08b00" stroke-width="2" stroke-dasharray="5 4"/>';
+    s+='<line x1="'+sx(bx)+'" y1="'+sy(ay)+'" x2="'+sx(bx)+'" y2="'+sy(by)+'" stroke="#e08b00" stroke-width="2" stroke-dasharray="5 4"/>';
+    // segmento AB (hipotenusa)
+    s+='<line x1="'+sx(ax)+'" y1="'+sy(ay)+'" x2="'+sx(bx)+'" y2="'+sy(by)+'" stroke="#d11f27" stroke-width="3"/>';
+    // pontos
+    function pt(x,y,lab){return '<circle cx="'+sx(x)+'" cy="'+sy(y)+'" r="5" fill="#7d0d12"/>'+
+      '<text x="'+(sx(x)+8)+'" y="'+(sy(y)-8)+'" font-family="Fredoka" font-size="13" fill="#7d0d12">'+lab+'</text>';}
+    s+=pt(ax,ay,'A'); s+=pt(bx,by,'B');
+    s+='</svg>';
+    $('pl-fig').innerHTML=s;
+    var dx=bx-ax,dy=by-ay,d=Math.sqrt(dx*dx+dy*dy);
+    var html='<div class="passo">\u0394x = '+bx+' \u2212 ('+ax+') = <b>'+dx+'</b></div>';
+    html+='<div class="passo">\u0394y = '+by+' \u2212 ('+ay+') = <b>'+dy+'</b></div>';
+    html+='<div class="passo">d = \u221a('+dx+'\u00b2 + '+dy+'\u00b2) = \u221a('+(dx*dx)+' + '+(dy*dy)+') = \u221a'+(dx*dx+dy*dy)+'</div>';
+    html+='<div style="text-align:center"><span class="res" style="font-size:1.1rem">d = '+fmt(d)+'</span>'+(Number.isInteger(d)?'':' <span style="color:var(--tinta-suave)">(aprox.)</span>')+'</div>';
+    $('pl-out').innerHTML=html;
+  }
+  ['ax','ay','bx','by'].forEach(function(id){$(id).addEventListener('input',plot);});
+
+  /* ---------- Vistas ortogonais ---------- */
+  // cubos [x(largura),y(profundidade),z(altura)]
+  var figuras=[
+    {nome:'Degrau', cubes:[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[0,1,1]]},
+    {nome:'Torre no canto', cubes:[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[0,0,2]]},
+    {nome:'Bloco em L', cubes:[[0,0,0],[1,0,0],[2,0,0],[0,1,0],[1,1,0],[2,1,0],[0,0,1]]}
+  ];
+  var figSel=0;
+  function dims(cubes){var W=0,D=0,H=0;cubes.forEach(function(c){W=Math.max(W,c[0]+1);D=Math.max(D,c[1]+1);H=Math.max(H,c[2]+1);});return[W,D,H];}
+  function iso(cubes){
+    var cw=20,ch=11,vH=24,ox=150,oy=150;
+    var cs=cubes.slice().sort(function(a,b){return (a[0]+a[1])-(b[0]+b[1])||a[2]-b[2];});
+    function P(a,b,c){return [ox+(a-b)*cw, oy+(a+b)*ch-c*vH];}
+    function poly(pts,fill){return '<polygon points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'" fill="'+fill+'" stroke="#5c090d" stroke-width="1"/>';}
+    var s='<svg viewBox="0 0 300 230" width="100%" style="max-width:300px">';
+    cs.forEach(function(c){var x=c[0],y=c[1],z=c[2];
+      var top=[P(x,y,z+1),P(x+1,y,z+1),P(x+1,y+1,z+1),P(x,y+1,z+1)];
+      var left=[P(x,y+1,z),P(x+1,y+1,z),P(x+1,y+1,z+1),P(x,y+1,z+1)];
+      var right=[P(x+1,y,z),P(x+1,y+1,z),P(x+1,y+1,z+1),P(x+1,y,z+1)];
+      s+=poly(left,'#b3161b')+poly(right,'#7d0d12')+poly(top,'#ef3b3b');
+    });
+    s+='</svg>';return s;
+  }
+  function viewGrid(cubes,tipo,hl){
+    var d=dims(cubes),W=d[0],D=d[1],H=d[2],cols,rows,fill;
+    if(tipo===0){cols=W;rows=H;fill=function(c,r){return cubes.some(function(k){return k[0]===c&&k[2]===r;});};}
+    else if(tipo===1){cols=W;rows=D;fill=function(c,r){return cubes.some(function(k){return k[0]===c&&k[1]===r;});};}
+    else{cols=D;rows=H;fill=function(c,r){return cubes.some(function(k){return k[1]===c&&k[2]===r;});};}
+    var sz=22,pad=2,w=cols*sz,h=rows*sz;
+    var s='<svg viewBox="0 0 '+(w+2)+' '+(h+2)+'" width="'+(w+2)+'" height="'+(h+2)+'">';
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+      var yy=(rows-1-r)*sz+1, xx=c*sz+1, on=fill(c,r);
+      s+='<rect x="'+xx+'" y="'+yy+'" width="'+(sz-pad)+'" height="'+(sz-pad)+'" rx="3" fill="'+(on?'#d11f27':'#fbeaea')+'" stroke="#f0d3d3"/>';
+    }
+    s+='</svg>';return s;
+  }
+  var vNomes=['Frontal','Superior','Lateral'], vDesc=[
+    'Vista FRONTAL: você olha de frente. Mostra a largura e a altura (a profundidade some).',
+    'Vista SUPERIOR (planta): você olha de cima. Mostra a largura e a profundidade (a altura some).',
+    'Vista LATERAL: você olha do lado. Mostra a profundidade e a altura (a largura some).'
+  ];
+  var vistaHL=-1;
+  function montaFigs(){
+    var c=$('vs-figs');c.innerHTML='';
+    figuras.forEach(function(f,i){var b=document.createElement('button');b.className='btn '+(i===figSel?'sel':'ghost');b.textContent=f.nome;
+      b.addEventListener('click',function(){figSel=i;vistaHL=-1;pintaVistas();});c.appendChild(b);});
+  }
+  function pintaVistas(){
+    montaFigs();
+    var cubes=figuras[figSel].cubes;
+    $('vs-3d').innerHTML=iso(cubes);
+    var vw='';
+    for(var t=0;t<3;t++){
+      vw+='<div class="vbox'+(vistaHL===t?' hl':'')+'"><div class="vt">'+vNomes[t]+'</div>'+viewGrid(cubes,t,false)+'</div>';
+    }
+    $('vs-views').innerHTML=vw;
+    if(vistaHL>=0) $('vs-msg').textContent=vDesc[vistaHL];
+  }
+  document.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){vistaHL=parseInt(b.getAttribute('data-v'),10);pintaVistas();});});
+
+  /* ---------- Quiz de vistas ---------- */
+  var qzFig=0, qzTipo=0, qzResp=false, qzAcertos=0, qzTotal=0;
+  function novoQz(){
+    qzResp=false; qzFig=Math.floor(Math.random()*figuras.length); qzTipo=Math.floor(Math.random()*3);
+    var cubes=figuras[qzFig].cubes;
+    $('qz-3d').innerHTML=iso(cubes);
+    $('qz-view').innerHTML=viewGrid(cubes,qzTipo,false);
+    $('qz-fb').textContent='';$('qz-fb').className='fb';$('qz-next').style.display='none';
+    ['qz-f','qz-s','qz-l'].forEach(function(id){$(id).className='btn'+(id==='qz-f'?'':' ghost');});
+    $('qz-f').className='btn';$('qz-s').className='btn ghost';$('qz-l').className='btn ghost';
+    $('qz-score').textContent='Acertos: '+qzAcertos+' de '+qzTotal;
+  }
+  function respQz(t){
+    if(qzResp)return;qzResp=true;qzTotal++;
+    var fb=$('qz-fb');
+    if(t===qzTipo){qzAcertos++;fb.textContent='\u2713 Isso! É a vista '+vNomes[qzTipo].toLowerCase()+'.';fb.className='fb ok';}
+    else{fb.textContent='\u2717 Era a vista '+vNomes[qzTipo].toLowerCase()+'. '+vDesc[qzTipo];fb.className='fb no';}
+    $('qz-score').textContent='Acertos: '+qzAcertos+' de '+qzTotal;
+    $('qz-next').style.display='inline-block';
+  }
+  $('qz-f').addEventListener('click',function(){respQz(0);});
+  $('qz-s').addEventListener('click',function(){respQz(1);});
+  $('qz-l').addEventListener('click',function(){respQz(2);});
+  $('qz-next').addEventListener('click',novoQz);
+
+  /* reveal + nav */
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var links={};document.querySelectorAll('.menu a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var navio=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.remove('on');});if(links[e.target.id])links[e.target.id].classList.add('on');}});},{rootMargin:'-45% 0px -50% 0px'});
+  ['distancia','vistas'].forEach(function(id){var s=$(id);if(s)navio.observe(s);});
+
+  plot(); pintaVistas(); novoQz();
+})();
+</script>
+</body>
+</html>

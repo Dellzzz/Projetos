@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática 6º ano · Ângulos: noção, uso e medidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--vinho:#7d0d12;--vermelho:#d11f27;--vermelho-vivo:#ef3b3b;--rosa:#ffe6e6;--rosa-forte:#ffd0d0;--papel:#fff7f6;--branco:#fff;--tinta:#2c2120;--tinta-suave:#8a6f6d;--linha:#f0d3d3;--grade:rgba(209,31,39,.06);--verde:#1f9d55;--laranja:#e08b00;--azul:#2b6cb0;--sombra:0 10px 30px rgba(125,13,18,.10);--sombra-sm:0 4px 14px rgba(125,13,18,.08);--r:18px;--r-sm:12px;}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.65;background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);background-size:26px 26px;}
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.topo{position:sticky;top:0;z-index:50;background:rgba(255,247,246,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:700;color:var(--vinho);font-size:1.15rem}
+.logo .n{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--vermelho);color:#fff;box-shadow:var(--sombra-sm)}
+.menu{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.menu a{font-size:.9rem;font-weight:700;color:var(--tinta-suave);text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
+.menu a:hover,.menu a.on{color:var(--vinho);background:var(--rosa)}
+.hero{padding:56px 0 26px}
+.eyebrow{display:inline-block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--vermelho);background:var(--rosa);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);color:var(--vinho);margin:18px 0 10px}
+.hero p.lead{font-size:1.12rem;color:var(--tinta-suave);max-width:62ch;font-weight:600}
+.prof{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:#fff;border:1px solid var(--linha);padding:8px 15px 8px 8px;border-radius:999px;box-shadow:var(--sombra-sm);font-weight:800;color:var(--vinho)}
+.prof .av{width:32px;height:32px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-size:.9rem}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.92rem;color:var(--tinta);box-shadow:var(--sombra-sm)}
+.chip b{color:var(--vermelho)}
+.bloco{padding:34px 0 12px}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.numb{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(150deg,var(--vermelho),var(--vinho));color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:1.3rem;box-shadow:var(--sombra-sm)}
+.ttl{font-size:clamp(1.3rem,3.2vw,1.8rem);color:var(--vinho)}
+.card{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:22px;box-shadow:var(--sombra);margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mini{font-size:1.12rem;color:var(--vinho);display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.tag{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--vermelho);padding:3px 9px;border-radius:999px}
+p{margin:.5em 0}strong{color:var(--vinho)}
+.nota{background:var(--rosa);border-left:5px solid var(--vermelho);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:13px 16px;margin:14px 0}
+.nota b{color:var(--vinho)}
+.macete{background:linear-gradient(150deg,#fff,var(--rosa));border:2px dashed var(--vermelho);border-radius:var(--r-sm);padding:15px 18px;margin:15px 0;position:relative}
+.macete .lbl{position:absolute;top:-12px;left:16px;background:var(--vermelho);color:#fff;font-family:'Fredoka';font-size:.82rem;padding:2px 12px;border-radius:999px;box-shadow:var(--sombra-sm)}
+.macete p{margin:.35em 0}
+ul.lista{list-style:none;margin:8px 0}ul.lista li{padding:5px 0 5px 26px;position:relative}
+ul.lista li::before{content:"\2192";position:absolute;left:0;color:var(--vermelho);font-weight:800}
+.ex{background:#fffdfd;border:1px solid var(--linha);border-radius:var(--r-sm);padding:14px 16px;margin:12px 0}
+.ex .tt{font-weight:800;color:var(--vinho);margin-bottom:6px}
+.tool{background:linear-gradient(160deg,#fff,#fff9f9);border:1px solid var(--rosa-forte);border-radius:var(--r);padding:20px;box-shadow:var(--sombra);margin:16px 0}
+.tool h4{font-family:'Fredoka';color:var(--vinho);font-size:1.1rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tool .sub{color:var(--tinta-suave);font-size:.9rem;font-weight:600;margin-bottom:14px}
+.slider{display:flex;align-items:center;gap:12px;margin:10px 0}
+.slider label{min-width:74px;font-weight:700;color:var(--vinho)}
+.slider input[type=range]{flex:1;accent-color:var(--vermelho);height:6px}
+.slider .val{font-family:'Fredoka';color:#fff;background:var(--vermelho);min-width:56px;text-align:center;border-radius:8px;padding:3px 8px}
+.btn{font-family:'Fredoka';font-size:.95rem;font-weight:600;background:var(--vermelho);color:#fff;border:none;padding:9px 15px;border-radius:11px;cursor:pointer;box-shadow:var(--sombra-sm);transition:.15s}
+.btn:hover{background:var(--vermelho-vivo);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--vinho);border:2px solid var(--linha)}
+.btn.ghost:hover{border-color:var(--vermelho);background:var(--rosa)}
+.btn.sel{background:var(--vinho)}
+.modo-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px;justify-content:center}
+.fig{text-align:center;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:8px}
+.cls{display:inline-block;font-family:'Fredoka';font-size:1.15rem;padding:6px 16px;border-radius:999px;margin-top:8px}
+.cls.agudo{background:#e6f4ea;color:#1f9d55}.cls.reto{background:#e7effb;color:#2b6cb0}.cls.obtuso{background:#fff1e0;color:#e08b00}.cls.raso{background:#fbe7e7;color:#d11f27}.cls.nulo{background:#eee;color:#888}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.saida{margin-top:14px;background:#fff;border:1px dashed var(--rosa-forte);border-radius:var(--r-sm);padding:14px 16px}
+.quiz .fb{margin-top:10px;font-weight:800;min-height:22px;text-align:center}.quiz .fb.ok{color:var(--verde)}.quiz .fb.no{color:var(--vermelho)}
+.placar{font-weight:800;color:var(--vinho);margin-top:6px;text-align:center}
+.tipos .t{border:1px solid var(--linha);border-radius:12px;padding:10px;text-align:center;background:#fff}
+.tipos .t .nm{font-family:'Fredoka';font-size:1rem}
+.cot{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.cot .c{text-align:center;font-weight:700;color:var(--vinho);font-size:.9rem}
+.rodape{margin-top:40px;background:var(--vinho);color:#fff}
+.rodape .wrap{padding:30px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.rodape b{font-family:'Fredoka'}.rodape .tags{display:flex;gap:8px;flex-wrap:wrap}
+.rodape .tags span{background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s cubic-bezier(.2,.7,.2,1)}.reveal.vis{opacity:1;transform:none}
+@media (max-width:760px){.grid2,.grid4,.split{grid-template-columns:1fr}.menu a{padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <div class="logo"><span class="n">6º</span> Caderno de Matemática</div>
+  <nav class="menu"><a href="#nocao">O que é</a><a href="#giros">Giros</a><a href="#medida">Medir & Classificar</a><a href="#figuras">Nos polígonos</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Matemática · 6º ano · Geometria</span>
+  <h1>Ângulos: noção, uso e medidas</h1>
+  <p class="lead">Ângulos estão em tudo: no relógio, na porta que abre, na fatia de pizza, nos cantos da sala. Vamos entender o que é um ângulo, medir com o transferidor e classificar cada tipo — com direito a transferidor virtual!</p>
+  <div class="prof"><span class="av">JL</span> Prof. Jardel A. Leite</div>
+  <div class="chips"><span class="chip"><b>•</b> O que é um ângulo</span><span class="chip"><b>•</b> Giros e medidas</span><span class="chip"><b>•</b> Classificar e construir</span></div>
+</div></section>
+
+<!-- 1. NOÇÃO -->
+<section class="bloco" id="nocao"><div class="wrap">
+  <div class="cab reveal"><span class="numb">1</span><h2 class="ttl">O que é um ângulo?</h2></div>
+  <div class="card reveal">
+    <p>Um <strong>ângulo</strong> é a <strong>abertura</strong> formada por duas linhas (os <strong>lados</strong>) que partem de um mesmo ponto (o <strong>vértice</strong>). Quanto mais "aberto", maior o ângulo.</p>
+    <div class="split">
+      <div class="fig">
+        <svg viewBox="0 0 240 150" width="100%" style="max-width:280px">
+          <line x1="40" y1="120" x2="210" y2="120" stroke="#7d0d12" stroke-width="3"/>
+          <line x1="40" y1="120" x2="180" y2="35" stroke="#7d0d12" stroke-width="3"/>
+          <polyline points="90,120 86,110 79,101 70,95" fill="none" stroke="#d11f27" stroke-width="2.5"/>
+          <circle cx="40" cy="120" r="4" fill="#7d0d12"/>
+          <text x="26" y="137" font-family="Fredoka" font-size="12" fill="#7d0d12">vértice</text>
+          <text x="150" y="133" font-family="Fredoka" font-size="12" fill="#8a6f6d">lado</text>
+          <text x="150" y="52" font-family="Fredoka" font-size="12" fill="#8a6f6d">lado</text>
+          <text x="96" y="106" font-family="Fredoka" font-size="12" fill="#d11f27">abertura</text>
+        </svg>
+      </div>
+      <div>
+        <ul class="lista">
+          <li><strong>Vértice:</strong> o ponto onde os dois lados se encontram.</li>
+          <li><strong>Lados:</strong> as duas linhas que saem do vértice.</li>
+          <li><strong>Abertura:</strong> o "quanto" um lado está afastado do outro — é isso que medimos!</li>
+        </ul>
+        <div class="nota"><b>Muito importante:</b> o tamanho dos lados <b>não</b> muda o ângulo. Lados curtinhos ou compridos, se tiverem a mesma abertura, formam o <b>mesmo</b> ângulo.</div>
+      </div>
+    </div>
+    <div class="mini" style="margin-top:14px"><span class="tag">No dia a dia</span> Ângulos estão por toda parte</div>
+    <div class="cot">
+      <div class="c"><svg viewBox="0 0 90 90" width="90" height="90"><circle cx="45" cy="45" r="34" fill="#fff" stroke="#7d0d12" stroke-width="3"/><line x1="45" y1="45" x2="45" y2="18" stroke="#d11f27" stroke-width="3"/><line x1="45" y1="45" x2="70" y2="45" stroke="#d11f27" stroke-width="3"/><circle cx="45" cy="45" r="3" fill="#7d0d12"/></svg><br>Relógio às 3h (90°)</div>
+      <div class="c"><svg viewBox="0 0 90 90" width="90" height="90"><line x1="20" y1="70" x2="75" y2="70" stroke="#7d0d12" stroke-width="4"/><line x1="20" y1="70" x2="20" y2="18" stroke="#7d0d12" stroke-width="4"/><rect x="20" y="58" width="12" height="12" fill="none" stroke="#d11f27" stroke-width="2"/></svg><br>Quina da parede (90°)</div>
+      <div class="c"><svg viewBox="0 0 90 90" width="90" height="90"><path d="M45 78 L24 26 A56 56 0 0 1 66 26 Z" fill="#ffe6e6" stroke="#7d0d12" stroke-width="2.5"/><polyline points="36,52 41,44 48,40" fill="none" stroke="#d11f27" stroke-width="2.5"/></svg><br>Fatia de pizza (agudo)</div>
+      <div class="c"><svg viewBox="0 0 90 90" width="90" height="90"><line x1="20" y1="45" x2="78" y2="45" stroke="#7d0d12" stroke-width="4"/><line x1="20" y1="45" x2="66" y2="16" stroke="#7d0d12" stroke-width="4"/><circle cx="20" cy="45" r="3.5" fill="#7d0d12"/></svg><br>Tesoura / leque (varia)</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2. GIROS -->
+<section class="bloco" id="giros"><div class="wrap">
+  <div class="cab reveal"><span class="numb">2</span><h2 class="ttl">Ângulo é giro: meia-volta, um quarto de volta...</h2></div>
+  <div class="card reveal">
+    <p>Uma forma legal de pensar no ângulo é como um <strong>giro</strong>. Imagine um ponteiro girando: quanto ele gira é a medida do ângulo, em <strong>graus (°)</strong>.</p>
+    <div class="grid4">
+      <div class="ex" style="text-align:center"><div class="tt">Um quarto de volta</div><div style="font-family:Fredoka;font-size:1.6rem;color:var(--vermelho)">90°</div><p style="font-size:.85rem">é o ângulo reto</p></div>
+      <div class="ex" style="text-align:center"><div class="tt">Meia-volta</div><div style="font-family:Fredoka;font-size:1.6rem;color:var(--vermelho)">180°</div><p style="font-size:.85rem">é o ângulo raso</p></div>
+      <div class="ex" style="text-align:center"><div class="tt">Três quartos</div><div style="font-family:Fredoka;font-size:1.6rem;color:var(--vermelho)">270°</div><p style="font-size:.85rem">falta um quarto p/ fechar</p></div>
+      <div class="ex" style="text-align:center"><div class="tt">Volta completa</div><div style="font-family:Fredoka;font-size:1.6rem;color:var(--vermelho)">360°</div><p style="font-size:.85rem">deu a volta inteira</p></div>
+    </div>
+  </div>
+
+  <div class="tool reveal">
+    <h4>🌀 Girador de ângulos</h4>
+    <p class="sub">Gire o ponteiro e veja o ângulo do giro. Use os botões para os giros mais importantes.</p>
+    <div class="split">
+      <div class="fig" id="gi-fig"></div>
+      <div>
+        <div class="slider"><label>Giro</label><input type="range" id="gi-a" min="0" max="360" value="90"><span class="val" id="gi-av">90°</span></div>
+        <div class="modo-btns" style="justify-content:flex-start">
+          <button class="btn ghost" data-giro="90">¼ de volta</button>
+          <button class="btn ghost" data-giro="180">½ volta</button>
+          <button class="btn ghost" data-giro="270">¾ de volta</button>
+          <button class="btn ghost" data-giro="360">Volta inteira</button>
+        </div>
+        <div class="saida" id="gi-msg" style="font-weight:700"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3. MEDIR & CLASSIFICAR -->
+<section class="bloco" id="medida"><div class="wrap">
+  <div class="cab reveal"><span class="numb">3</span><h2 class="ttl">Medir com o transferidor e classificar</h2></div>
+
+  <div class="card reveal">
+    <p>Medimos ângulos em <strong>graus (°)</strong> com um instrumento chamado <strong>transferidor</strong>. Dependendo da medida, cada ângulo recebe um nome:</p>
+    <div class="grid4 tipos">
+      <div class="t"><svg viewBox="0 0 80 60" width="80"><line x1="12" y1="48" x2="70" y2="48" stroke="#7d0d12" stroke-width="3"/><line x1="12" y1="48" x2="55" y2="16" stroke="#7d0d12" stroke-width="3"/></svg><div class="nm" style="color:#1f9d55">Agudo</div><div style="font-size:.82rem">menor que 90°</div></div>
+      <div class="t"><svg viewBox="0 0 80 60" width="80"><line x1="12" y1="48" x2="70" y2="48" stroke="#7d0d12" stroke-width="3"/><line x1="12" y1="48" x2="12" y2="10" stroke="#7d0d12" stroke-width="3"/><rect x="12" y="36" width="12" height="12" fill="none" stroke="#2b6cb0" stroke-width="2"/></svg><div class="nm" style="color:#2b6cb0">Reto</div><div style="font-size:.82rem">exatamente 90°</div></div>
+      <div class="t"><svg viewBox="0 0 80 60" width="80"><line x1="12" y1="48" x2="70" y2="48" stroke="#7d0d12" stroke-width="3"/><line x1="12" y1="48" x2="34" y2="8" stroke="#7d0d12" stroke-width="3"/><line x1="12" y1="48" x2="12" y2="10" stroke="#f0d3d3" stroke-width="1.5" stroke-dasharray="3 3"/></svg><div class="nm" style="color:#e08b00">Obtuso</div><div style="font-size:.82rem">entre 90° e 180°</div></div>
+      <div class="t"><svg viewBox="0 0 80 60" width="80"><line x1="8" y1="40" x2="72" y2="40" stroke="#7d0d12" stroke-width="3"/><circle cx="40" cy="40" r="3.5" fill="#7d0d12"/></svg><div class="nm" style="color:#d11f27">Raso</div><div style="font-size:.82rem">exatamente 180°</div></div>
+    </div>
+    <div class="macete"><span class="lbl">★ Macetes</span>
+      <p><strong>Agudo</strong> é o "espremidinho" (menor que o reto). <strong>Reto</strong> é a quina do caderno, 90°. <strong>Obtuso</strong> é o "abertão" (maior que o reto, mas menor que 180°). <strong>Raso</strong> virou quase uma linha reta, 180°.</p>
+      <p><strong>Usando o transferidor:</strong> ponha o <strong>centro</strong> no vértice, alinhe o <strong>0°</strong> com um lado e leia o número onde o outro lado cruza a escala.</p>
+    </div>
+  </div>
+
+  <div class="tool reveal">
+    <h4>📐 Transferidor virtual</h4>
+    <p class="sub">Arraste a medida e veja o ângulo se abrir sobre o transferidor. Ele já diz o tipo!</p>
+    <div class="slider"><label>Ângulo</label><input type="range" id="tr-a" min="0" max="180" value="45"><span class="val" id="tr-av">45°</span></div>
+    <div class="fig" id="tr-fig"></div>
+    <div style="text-align:center"><span class="cls agudo" id="tr-cls">agudo</span></div>
+    <div class="nota" style="margin-top:12px"><b>Para construir</b> um ângulo de, por exemplo, 60°: trace um lado, coloque o centro do transferidor no vértice com o 0° sobre esse lado, marque um ponto em 60° e ligue. No <b>GeoGebra</b>, use a ferramenta "Ângulo com Amplitude Fixa".</div>
+  </div>
+
+  <div class="tool reveal">
+    <h4>🎯 Jogo: classifique o ângulo</h4>
+    <p class="sub">Observe o ângulo e escolha o tipo certo.</p>
+    <div class="fig" id="cl-fig" style="max-width:260px;margin:0 auto"></div>
+    <div class="modo-btns">
+      <button class="btn" data-cls="agudo">Agudo</button>
+      <button class="btn" data-cls="reto">Reto</button>
+      <button class="btn" data-cls="obtuso">Obtuso</button>
+      <button class="btn" data-cls="raso">Raso</button>
+      <button class="btn ghost" id="cl-next" style="display:none">Próximo →</button>
+    </div>
+    <div class="quiz"><div class="fb" id="cl-fb"></div><div class="placar" id="cl-score"></div></div>
+  </div>
+</div></section>
+
+<!-- 4. NOS POLÍGONOS -->
+<section class="bloco" id="figuras"><div class="wrap">
+  <div class="cab reveal"><span class="numb">4</span><h2 class="ttl">Ângulos nas figuras (polígonos)</h2></div>
+  <div class="card reveal">
+    <p>Todo <strong>polígono</strong> (figura de lados retos) tem <strong>ângulos</strong> — um em cada vértice. Eles são um dos elementos da figura, junto com os lados e os vértices. Repare: a quantidade de ângulos é igual à de lados!</p>
+  </div>
+  <div class="tool reveal">
+    <h4>🔺 Ângulos dentro dos polígonos</h4>
+    <p class="sub">Escolha uma figura e veja os ângulos marcados em cada vértice.</p>
+    <div class="modo-btns" id="pg-btns"></div>
+    <div class="split">
+      <div class="fig" id="pg-fig"></div>
+      <div class="saida" id="pg-info" style="font-weight:700"></div>
+    </div>
+  </div>
+
+  <div class="tool reveal">
+    <h4>🔍 Aumentar e diminuir: o ângulo muda?</h4>
+    <p class="sub">Arraste para ampliar ou reduzir a figura. Observe os lados mudando... e os ângulos <b>não</b>!</p>
+    <div class="slider"><label>Tamanho</label><input type="range" id="cv-s" min="1" max="4" step="1" value="2"><span class="val" id="cv-sv">×2</span></div>
+    <div class="split">
+      <div class="fig" id="cv-fig"></div>
+      <div class="saida" id="cv-msg" style="font-weight:700"></div>
+    </div>
+    <div class="macete"><span class="lbl">★ Descoberta</span><p>Quando <strong>ampliamos ou reduzimos</strong> uma figura, os <strong>lados</strong> ficam maiores ou menores, mas a <strong>medida dos ângulos se conserva</strong> — continua exatamente a mesma!</p></div>
+  </div>
+</div></section>
+
+<section class="bloco"><div class="wrap"><div class="card reveal" style="background:linear-gradient(160deg,#fff,var(--rosa))">
+  <div class="mini"><span class="tag">Leve para a prova</span> Em 30 segundos</div>
+  <ul class="lista">
+    <li><strong>Ângulo</strong> = abertura entre dois lados que saem de um vértice. O tamanho dos lados não importa.</li>
+    <li><strong>Giros:</strong> ¼ de volta = 90° (reto); ½ volta = 180° (raso); volta inteira = 360°.</li>
+    <li><strong>Tipos:</strong> agudo (menor que 90°), reto (=90°), obtuso (entre 90° e 180°), raso (=180°).</li>
+    <li><strong>Transferidor:</strong> centro no vértice, 0° em um lado, leia onde o outro cruza.</li>
+    <li><strong>Ampliou ou reduziu?</strong> Os lados mudam, mas os ângulos se conservam.</li>
+  </ul>
+</div></div></section>
+
+<footer class="rodape"><div class="wrap">
+  <div><b>Prof. Jardel A. Leite</b> · Matemática — 6º ano</div>
+  <div class="tags"><span>Ângulos</span><span>Transferidor</span><span>Polígonos</span></div>
+</div></footer>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function arcPts(cx,cy,r,a1,a2,n){n=n||16;var p=[];for(var i=0;i<=n;i++){var a=(a1+(a2-a1)*i/n)*Math.PI/180;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy-r*Math.sin(a)).toFixed(1));}return p.join(' ');}
+  function classifica(a){if(a<=0)return 'nulo';if(a<90)return 'agudo';if(a===90)return 'reto';if(a<180)return 'obtuso';return 'raso';}
+
+  /* ---------- Girador ---------- */
+  function clockPts(cx,cy,r,a1,a2,n){n=n||24;var p=[];for(var i=0;i<=n;i++){var a=(a1+(a2-a1)*i/n)*Math.PI/180;p.push((cx+r*Math.sin(a)).toFixed(1)+','+(cy-r*Math.cos(a)).toFixed(1));}return p.join(' ');}
+  function desenhaGiro(){
+    var a=parseInt($('gi-a').value,10);$('gi-av').textContent=a+'\u00b0';
+    var cx=110,cy=110,R=82;
+    var ex=cx+R*Math.sin(a*Math.PI/180), ey=cy-R*Math.cos(a*Math.PI/180);
+    var s='<svg viewBox="0 0 220 220" width="100%" style="max-width:240px">';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#fff" stroke="#f0d3d3" stroke-width="2"/>';
+    [0,90,180,270].forEach(function(m){var mx=cx+R*Math.sin(m*Math.PI/180),my=cy-R*Math.cos(m*Math.PI/180);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+mx.toFixed(1)+'" y2="'+my.toFixed(1)+'" stroke="#f4dede" stroke-width="1.5"/>';});
+    if(a>0){s+='<polygon points="'+cx+','+cy+' '+clockPts(cx,cy,R,0,a)+'" fill="rgba(209,31,39,.15)" stroke="none"/>';}
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy-R)+'" stroke="#8a6f6d" stroke-width="2" stroke-dasharray="4 3"/>';
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="#d11f27" stroke-width="4" stroke-linecap="round"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#7d0d12"/>';
+    s+='<text x="'+cx+'" y="'+(cy-R-6)+'" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#8a6f6d">início</text>';
+    s+='</svg>';
+    $('gi-fig').innerHTML=s;
+    var msg;
+    if(a===90)msg='90\u00b0 = um quarto de volta. Esse \u00e9 o \u00e2ngulo <b>reto</b>!';
+    else if(a===180)msg='180\u00b0 = meia-volta. Esse \u00e9 o \u00e2ngulo <b>raso</b> (vira uma linha reta).';
+    else if(a===270)msg='270\u00b0 = tr\u00eas quartos de volta. Falta s\u00f3 um quarto para fechar.';
+    else if(a===360)msg='360\u00b0 = volta completa! O ponteiro voltou ao in\u00edcio.';
+    else if(a===0)msg='0\u00b0 = nenhum giro ainda.';
+    else msg=a+'\u00b0 de giro \u2014 entre '+(Math.floor(a/90))+' e '+(Math.floor(a/90)+1)+' quartos de volta.';
+    $('gi-msg').innerHTML=msg;
+  }
+  $('gi-a').addEventListener('input',desenhaGiro);
+  document.querySelectorAll('[data-giro]').forEach(function(b){b.addEventListener('click',function(){$('gi-a').value=b.getAttribute('data-giro');desenhaGiro();});});
+
+  /* ---------- Transferidor ---------- */
+  function desenhaTransf(){
+    var a=parseInt($('tr-a').value,10);$('tr-av').textContent=a+'\u00b0';
+    var cx=160,cy=170,R=130;
+    var s='<svg viewBox="0 0 320 200" width="100%" style="max-width:400px">';
+    s+='<polyline points="'+arcPts(cx,cy,R,0,180,60)+'" fill="rgba(43,108,176,.06)" stroke="#2b6cb0" stroke-width="2"/>';
+    s+='<line x1="'+(cx-R)+'" y1="'+cy+'" x2="'+(cx+R)+'" y2="'+cy+'" stroke="#2b6cb0" stroke-width="2"/>';
+    for(var d=0;d<=180;d+=10){
+      var r1=(d%30===0)?R-14:R-8;
+      var ox=cx+R*Math.cos(d*Math.PI/180),oy=cy-R*Math.sin(d*Math.PI/180);
+      var ix=cx+r1*Math.cos(d*Math.PI/180),iy=cy-r1*Math.sin(d*Math.PI/180);
+      s+='<line x1="'+ox.toFixed(1)+'" y1="'+oy.toFixed(1)+'" x2="'+ix.toFixed(1)+'" y2="'+iy.toFixed(1)+'" stroke="#2b6cb0" stroke-width="'+(d%30===0?1.5:1)+'"/>';
+      if(d%30===0){var lx=cx+(R-26)*Math.cos(d*Math.PI/180),ly=cy-(R-26)*Math.sin(d*Math.PI/180);s+='<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="middle" font-family="Nunito" font-weight="700" font-size="10" fill="#2b6cb0">'+d+'</text>';}
+    }
+    var ex=cx+R*Math.cos(a*Math.PI/180),ey=cy-R*Math.sin(a*Math.PI/180);
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R)+'" y2="'+cy+'" stroke="#7d0d12" stroke-width="3.5"/>';
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="#d11f27" stroke-width="3.5"/>';
+    if(a>0&&a<180)s+='<polyline points="'+arcPts(cx,cy,40,0,a)+'" fill="none" stroke="#d11f27" stroke-width="2.5"/>';
+    if(a===90)s+='<rect x="'+(cx)+'" y="'+(cy-18)+'" width="18" height="18" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#7d0d12"/>';
+    s+='<text x="'+(cx+48)+'" y="'+(cy-14)+'" font-family="Fredoka" font-size="14" fill="#d11f27">'+a+'\u00b0</text>';
+    s+='</svg>';
+    $('tr-fig').innerHTML=s;
+    var c=classifica(a);var el=$('tr-cls');el.className='cls '+c;el.textContent=c;
+  }
+  $('tr-a').addEventListener('input',desenhaTransf);
+
+  /* ---------- Classificador ---------- */
+  function angSVG(theta){
+    var cx=120,cy=150,R=105;
+    var ex=cx+R*Math.cos(theta*Math.PI/180),ey=cy-R*Math.sin(theta*Math.PI/180);
+    var s='<svg viewBox="0 0 240 180" width="100%" style="max-width:260px">';
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R)+'" y2="'+cy+'" stroke="#7d0d12" stroke-width="3.5"/>';
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="#7d0d12" stroke-width="3.5"/>';
+    if(theta>0&&theta<180)s+='<polyline points="'+arcPts(cx,cy,32,0,theta)+'" fill="none" stroke="#d11f27" stroke-width="2.5"/>';
+    if(theta===90)s+='<rect x="'+cx+'" y="'+(cy-16)+'" width="16" height="16" fill="none" stroke="#d11f27" stroke-width="1.6"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#7d0d12"/></svg>';
+    return s;
+  }
+  var clResp, clAcertos=0, clTotal=0, clDone=false;
+  function novoCl(){
+    clDone=false;
+    var tipo=Math.floor(Math.random()*4), ang;
+    if(tipo===0)ang=20+Math.floor(Math.random()*6)*10;
+    else if(tipo===1)ang=90; else if(tipo===2)ang=100+Math.floor(Math.random()*8)*10;
+    else ang=180;
+    clResp=classifica(ang);
+    $('cl-fig').innerHTML=angSVG(ang);
+    $('cl-fb').textContent='';$('cl-fb').className='fb';$('cl-next').style.display='none';
+    $('cl-score').textContent='Acertos: '+clAcertos+' de '+clTotal;
+  }
+  document.querySelectorAll('[data-cls]').forEach(function(b){b.addEventListener('click',function(){
+    if(clDone)return;clDone=true;clTotal++;
+    var esc=b.getAttribute('data-cls'),fb=$('cl-fb');
+    if(esc===clResp){clAcertos++;fb.textContent='\u2713 Isso! \u00c9 um \u00e2ngulo '+clResp+'.';fb.className='fb ok';}
+    else{fb.textContent='\u2717 Na verdade \u00e9 '+clResp+'.';fb.className='fb no';}
+    $('cl-score').textContent='Acertos: '+clAcertos+' de '+clTotal;$('cl-next').style.display='inline-block';
+  });});
+  $('cl-next').addEventListener('click',novoCl);
+
+  /* ---------- Polígonos ---------- */
+  var pols=[{n:'Triângulo',s:3},{n:'Quadrado',s:4},{n:'Pentágono',s:5},{n:'Hexágono',s:6}];
+  var polSel=0;
+  function montaPol(){var c=$('pg-btns');c.innerHTML='';pols.forEach(function(p,i){var b=document.createElement('button');b.className='btn '+(i===polSel?'sel':'ghost');b.textContent=p.n;b.addEventListener('click',function(){polSel=i;pintaPol();});c.appendChild(b);});}
+  function pintaPol(){
+    montaPol();
+    var n=pols[polSel].s,cx=120,cy=120,R=88,V=[];
+    for(var k=0;k<n;k++){var th=(-90+k*360/n)*Math.PI/180;V.push({x:cx+R*Math.cos(th),y:cy+R*Math.sin(th)});}
+    var s='<svg viewBox="0 0 240 240" width="100%" style="max-width:250px">';
+    s+='<polygon points="'+V.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1);}).join(' ')+'" fill="#ffe6e6" stroke="#d11f27" stroke-width="3"/>';
+    for(var v=0;v<n;v++){
+      var prev=V[(v-1+n)%n],cur=V[v],nxt=V[(v+1)%n];
+      var a1=Math.atan2(prev.y-cur.y,prev.x-cur.x)*180/Math.PI;
+      var a2=Math.atan2(nxt.y-cur.y,nxt.x-cur.x)*180/Math.PI;
+      var d=a2-a1;while(d<0)d+=360;while(d>360)d-=360;if(d>180)d=d-360;
+      var pts=[];for(var i=0;i<=10;i++){var a=(a1+d*i/10)*Math.PI/180;pts.push((cur.x+15*Math.cos(a)).toFixed(1)+','+(cur.y+15*Math.sin(a)).toFixed(1));}
+      s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#7d0d12" stroke-width="2"/>';
+      s+='<circle cx="'+cur.x.toFixed(1)+'" cy="'+cur.y.toFixed(1)+'" r="3" fill="#7d0d12"/>';
+    }
+    s+='</svg>';
+    $('pg-fig').innerHTML=s;
+    var ang=(n-2)*180/n;
+    $('pg-info').innerHTML='<div style="font-family:Fredoka;color:var(--vinho);font-size:1.1rem">'+pols[polSel].n+'</div>'+
+      '<ul class="lista" style="margin-top:6px"><li><b>'+n+' lados</b>, <b>'+n+' vértices</b> e <b>'+n+' ângulos</b>.</li>'+
+      '<li>Cada ângulo interno mede <b>'+ang+'°</b> ('+(ang<90?'agudo':ang===90?'reto':'obtuso')+').</li>'+
+      '<li>Os ângulos são um dos <b>elementos</b> do polígono.</li></ul>';
+  }
+
+  /* ---------- Conservação (ampliação/redução) ---------- */
+  function conserv(){
+    var k=parseInt($('cv-s').value,10);$('cv-sv').textContent='\u00d7'+k;
+    var bw=34+k*26, h=bw*0.75, ox=34, oy=175;
+    var A={x:ox,y:oy}, B={x:ox+bw,y:oy}, C={x:ox,y:oy-h};
+    var s='<svg viewBox="0 0 250 200" width="100%" style="max-width:270px">';
+    s+='<polygon points="'+A.x.toFixed(1)+','+A.y+' '+B.x.toFixed(1)+','+B.y+' '+C.x.toFixed(1)+','+C.y.toFixed(1)+'" fill="#ffe6e6" stroke="#d11f27" stroke-width="3"/>';
+    s+='<rect x="'+A.x+'" y="'+(A.y-14)+'" width="14" height="14" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>';
+    s+='<text x="'+((A.x+B.x)/2).toFixed(1)+'" y="'+(A.y+16)+'" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#7d0d12">'+(4*k)+'</text>';
+    s+='<text x="'+(A.x-14)+'" y="'+((A.y+C.y)/2).toFixed(1)+'" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#7d0d12">'+(3*k)+'</text>';
+    s+='<text x="'+((B.x+C.x)/2+4).toFixed(1)+'" y="'+((B.y+C.y)/2-2).toFixed(1)+'" font-family="Fredoka" font-size="12" fill="#7d0d12">'+(5*k)+'</text>';
+    s+='<text x="'+(A.x+18)+'" y="'+(A.y-4)+'" font-family="Fredoka" font-size="11" fill="#2b6cb0">90\u00b0</text>';
+    s+='<text x="'+(B.x-28).toFixed(1)+'" y="'+(B.y-5)+'" font-family="Fredoka" font-size="11" fill="#e08b00">37\u00b0</text>';
+    s+='<text x="'+(C.x+4)+'" y="'+(C.y+16).toFixed(1)+'" font-family="Fredoka" font-size="11" fill="#1f9d55">53\u00b0</text>';
+    s+='</svg>';
+    $('cv-fig').innerHTML=s;
+    $('cv-msg').innerHTML='<div style="font-family:Fredoka;color:var(--vinho);font-size:1.05rem">Fator \u00d7'+k+'</div>'+
+      '<ul class="lista" style="margin-top:6px"><li>Lados: <b>'+(3*k)+'</b>, <b>'+(4*k)+'</b> e <b>'+(5*k)+'</b> (mudaram!).</li>'+
+      '<li>Ângulos: <b>90\u00b0</b>, <b>53\u00b0</b> e <b>37\u00b0</b> (sempre os mesmos!).</li></ul>';
+  }
+  $('cv-s').addEventListener('input',conserv);
+
+  /* reveal + nav */
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var links={};document.querySelectorAll('.menu a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var navio=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.remove('on');});if(links[e.target.id])links[e.target.id].classList.add('on');}});},{rootMargin:'-45% 0px -50% 0px'});
+  ['nocao','giros','medida','figuras'].forEach(function(id){var s=$(id);if(s)navio.observe(s);});
+
+  desenhaGiro();desenhaTransf();novoCl();pintaPol();conserv();
+})();
+</script>
+</body>
+</html>

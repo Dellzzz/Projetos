@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática 6º ano · Múltiplos, Divisores, Igualdade e Repartição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#7d0d12; --vermelho:#d11f27; --vermelho-vivo:#ef3b3b; --rosa:#ffe6e6; --rosa-forte:#ffd0d0;
+  --papel:#fff7f6; --branco:#fff; --tinta:#2c2120; --tinta-suave:#8a6f6d; --linha:#f0d3d3;
+  --grade:rgba(209,31,39,.06);
+  --sombra:0 10px 30px rgba(125,13,18,.10); --sombra-sm:0 4px 14px rgba(125,13,18,.08);
+  --r:18px; --r-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:var(--tinta); background:var(--papel);
+  line-height:1.65;
+  background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+h1,h2,h3,.disp{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header */
+.topo{position:sticky;top:0;z-index:50;background:rgba(255,247,246,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:700;color:var(--vinho);font-size:1.15rem}
+.logo .n{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--vermelho);color:#fff;box-shadow:var(--sombra-sm)}
+.menu{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.menu a{font-size:.9rem;font-weight:700;color:var(--tinta-suave);text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
+.menu a:hover,.menu a.on{color:var(--vinho);background:var(--rosa)}
+
+/* hero */
+.hero{padding:56px 0 26px}
+.eyebrow{display:inline-block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;
+  color:var(--vermelho);background:var(--rosa);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);color:var(--vinho);margin:18px 0 10px}
+.hero p.lead{font-size:1.12rem;color:var(--tinta-suave);max-width:60ch;font-weight:600}
+.prof{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:#fff;border:1px solid var(--linha);
+  padding:8px 15px 8px 8px;border-radius:999px;box-shadow:var(--sombra-sm);font-weight:800;color:var(--vinho)}
+.prof .av{width:32px;height:32px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-size:.9rem}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:999px;
+  padding:8px 15px;font-weight:700;font-size:.92rem;color:var(--tinta);box-shadow:var(--sombra-sm)}
+.chip b{color:var(--vermelho)}
+
+/* blocos */
+.bloco{padding:34px 0 12px}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.num{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(150deg,var(--vermelho),var(--vinho));
+  color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:1.3rem;box-shadow:var(--sombra-sm)}
+.ttl{font-size:clamp(1.4rem,3.4vw,1.9rem);color:var(--vinho)}
+.card{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:22px 22px;box-shadow:var(--sombra);margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{font-size:1.12rem;color:var(--vinho);display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.tag{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--vermelho);
+  padding:3px 9px;border-radius:999px}
+p{margin:.5em 0}
+strong{color:var(--vinho)}
+.formula{background:linear-gradient(150deg,var(--vinho),#5c090d);color:#fff;border-radius:var(--r-sm);
+  padding:14px 18px;font-family:'Fredoka';font-size:1.15rem;text-align:center;margin:12px 0;letter-spacing:.02em}
+.formula small{display:block;font-family:'Nunito';font-weight:600;opacity:.85;font-size:.8rem;margin-top:4px;letter-spacing:0}
+.nota{background:var(--rosa);border-left:5px solid var(--vermelho);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:13px 16px;margin:14px 0}
+.nota b,.nota strong{color:var(--vinho)}
+.macete{background:linear-gradient(150deg,#fff,var(--rosa));border:2px dashed var(--vermelho);border-radius:var(--r-sm);
+  padding:15px 18px;margin:15px 0;position:relative}
+.macete .lbl{position:absolute;top:-12px;left:16px;background:var(--vermelho);color:#fff;font-family:'Fredoka';
+  font-size:.82rem;padding:2px 12px;border-radius:999px;box-shadow:var(--sombra-sm)}
+.macete p{margin:.35em 0}
+ul.lista{list-style:none;margin:8px 0}
+ul.lista li{padding:5px 0 5px 26px;position:relative}
+ul.lista li::before{content:"\2192";position:absolute;left:0;color:var(--vermelho);font-weight:800}
+
+/* exemplos */
+.ex{background:#fffdfd;border:1px solid var(--linha);border-radius:var(--r-sm);padding:14px 16px;margin:12px 0}
+.ex .tt{font-weight:800;color:var(--vinho);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.passo{padding:3px 0 3px 22px;position:relative;color:var(--tinta)}
+.passo::before{content:"\270e";position:absolute;left:0;color:var(--vermelho)}
+.res{margin-top:8px;background:var(--vinho);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800;display:inline-block}
+
+/* tabela */
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.96rem}
+.tbl th,.tbl td{border:1px solid var(--linha);padding:9px 11px;text-align:left}
+.tbl th{background:var(--vinho);color:#fff;font-family:'Fredoka';font-weight:600}
+.tbl tr:nth-child(even) td{background:#fff5f5}
+.tbl .k{font-family:'Fredoka';color:var(--vermelho);font-size:1.05rem;text-align:center;width:64px}
+
+/* widgets */
+.tool{background:linear-gradient(160deg,#fff,#fff9f9);border:1px solid var(--rosa-forte);border-radius:var(--r);
+  padding:20px;box-shadow:var(--sombra);margin:16px 0}
+.tool h4{font-family:'Fredoka';color:var(--vinho);font-size:1.1rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tool .sub{color:var(--tinta-suave);font-size:.9rem;font-weight:600;margin-bottom:14px}
+.campo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.campo label{font-weight:700;color:var(--vinho)}
+input[type=number]{font-family:'Fredoka';font-size:1.05rem;width:110px;padding:9px 12px;border:2px solid var(--linha);
+  border-radius:10px;background:#fff;color:var(--tinta);text-align:center}
+input[type=number]:focus{outline:none;border-color:var(--vermelho)}
+.btn{font-family:'Fredoka';font-size:.98rem;font-weight:600;background:var(--vermelho);color:#fff;border:none;
+  padding:10px 18px;border-radius:11px;cursor:pointer;box-shadow:var(--sombra-sm);transition:.15s}
+.btn:hover{background:var(--vermelho-vivo);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:var(--vinho);border:2px solid var(--linha)}
+.btn.ghost:hover{border-color:var(--vermelho);background:var(--rosa)}
+.saida{margin-top:14px;background:#fff;border:1px dashed var(--rosa-forte);border-radius:var(--r-sm);padding:14px 16px;min-height:20px}
+.pill{display:inline-flex;align-items:center;justify-content:center;font-family:'Fredoka';font-weight:600;
+  background:var(--rosa);color:var(--vinho);border:1px solid var(--rosa-forte);border-radius:9px;padding:6px 11px;margin:4px 4px 0 0;font-size:1rem}
+.pill.zero{background:#fff;color:var(--tinta-suave)}
+.check{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;margin:6px 0;background:#fff;border:1px solid var(--linha)}
+.check .b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:'Fredoka';color:#fff}
+.check.sim .b{background:#1f9d55}.check.nao .b{background:#c0c0c0}
+.check .txt{font-size:.92rem}.check .txt b{color:var(--vinho)}
+.slider{display:flex;align-items:center;gap:12px;margin:8px 0}
+.slider input[type=range]{flex:1;accent-color:var(--vermelho);height:6px}
+.slider .val{font-family:'Fredoka';color:#fff;background:var(--vermelho);min-width:38px;text-align:center;border-radius:8px;padding:3px 8px}
+
+/* balança */
+.bal{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0}
+.beam-wrap{width:260px;height:120px;position:relative}
+.eq-big{font-family:'Fredoka';font-size:1.7rem;color:var(--vinho);text-align:center;margin:6px 0}
+.ok-msg{font-weight:800;color:#1f9d55}
+
+/* barra de repartição */
+.barra{display:flex;height:52px;border-radius:12px;overflow:hidden;border:1px solid var(--linha);box-shadow:var(--sombra-sm);margin:12px 0}
+.seg{flex:1;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fredoka';font-size:.8rem;
+  border-right:2px solid rgba(255,255,255,.55)}
+.seg:last-child{border-right:none}
+.seg.p1{background:var(--vermelho-vivo)}.seg.p2{background:var(--vinho)}
+.legenda{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-weight:700}
+.legenda span{display:inline-flex;align-items:center;gap:7px}
+.legenda .sw{width:15px;height:15px;border-radius:4px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.res-box{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px;text-align:center}
+.res-box .lab{font-size:.8rem;color:var(--tinta-suave);font-weight:700}
+.res-box .big{font-family:'Fredoka';font-size:1.5rem;color:var(--vinho)}
+
+/* jogo caça-múltiplos */
+.alvos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.alvo{font-family:'Fredoka';border:2px solid var(--linha);background:#fff;color:var(--vinho);width:40px;height:40px;
+  border-radius:10px;cursor:pointer;font-size:1.05rem;transition:.15s}
+.alvo.on{background:var(--vermelho);color:#fff;border-color:var(--vermelho)}
+.grade-jogo{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+.cel{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;border:1px solid var(--linha);background:#fff;
+  font-family:'Fredoka';font-size:.95rem;cursor:pointer;transition:.12s;user-select:none;color:var(--tinta)}
+.cel:hover{border-color:var(--vermelho)}
+.cel.ok{background:#1f9d55;color:#fff;border-color:#1f9d55;cursor:default}
+.cel.err{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px);background:#ffd0d0}75%{transform:translateX(4px);background:#ffd0d0}}
+.placar{font-weight:800;color:var(--vinho)}
+.win{background:linear-gradient(150deg,#1f9d55,#127a3f);color:#fff;padding:10px 14px;border-radius:10px;font-weight:800;margin-top:8px;display:none}
+.win.show{display:block;animation:pop .3s}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* rodapé */
+.rodape{margin-top:40px;background:var(--vinho);color:#fff}
+.rodape .wrap{padding:30px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.rodape b{font-family:'Fredoka'}
+.rodape .tags{display:flex;gap:8px;flex-wrap:wrap}
+.rodape .tags span{background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:.6s cubic-bezier(.2,.7,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+@media (max-width:760px){.grid2,.grid3,.res-grid{grid-template-columns:1fr}.grade-jogo{grid-template-columns:repeat(6,1fr)}.menu a{padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="logo"><span class="n">6º</span> Caderno de Matemática</div>
+    <nav class="menu">
+      <a href="#mult">Múltiplos & Divisores</a>
+      <a href="#igual">Igualdade</a>
+      <a href="#repart">Repartição</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Matemática · 6º ano</span>
+    <h1>Múltiplos, Divisores, Igualdade e Repartição</h1>
+    <p class="lead">Três assuntos essenciais em uma aula só — cheia de exemplos, macetes de ouro e atividades para brincar e aprender.</p>
+    <div class="prof"><span class="av">JL</span> Prof. Jardel A. Leite</div>
+    <div class="chips">
+      <span class="chip"><b>1.</b> Múltiplos e divisores</span>
+      <span class="chip"><b>2.</b> Propriedades da igualdade</span>
+      <span class="chip"><b>3.</b> Repartir em partes desiguais</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. MÚLTIPLOS E DIVISORES ============ -->
+<section class="bloco" id="mult">
+  <div class="wrap">
+    <div class="cab reveal"><span class="num">1</span><h2 class="ttl">Múltiplos e Divisores</h2></div>
+
+    <div class="card reveal">
+      <p>Todo número natural tem uma <strong>família de múltiplos</strong> e um <strong>time de divisores</strong>. Parecem iguais, mas são bem diferentes — vamos separar os dois de vez!</p>
+      <div class="grid2" style="margin-top:6px">
+        <div>
+          <div class="mini"><span class="tag">Múltiplos</span></div>
+          <p><strong>Múltiplo</strong> de um número é o resultado de multiplicá-lo por 0, 1, 2, 3, 4, 5...</p>
+          <p>Múltiplos de <strong>3</strong>: 0, 3, 6, 9, 12, 15, 18... (é o 3 na tabuada!)</p>
+          <ul class="lista">
+            <li>Começam no <strong>0</strong> e nunca acabam: são <strong>infinitos</strong>.</li>
+            <li>O menor múltiplo (diferente de 0) é o próprio número.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="mini"><span class="tag">Divisores</span></div>
+          <p><strong>Divisor</strong> de um número é todo número que o divide <strong>certinho</strong> (resto zero).</p>
+          <p>Divisores de <strong>12</strong>: 1, 2, 3, 4, 6, 12.</p>
+          <ul class="lista">
+            <li>São em quantidade <strong>finita</strong> (dá para contar todos).</li>
+            <li>O <strong>1</strong> divide todo mundo; e todo número é divisor de si mesmo.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="macete"><span class="lbl">★ Macete</span>
+        <p><strong>Múltiplo é para CIMA</strong> (você multiplica e o número cresce). <strong>Divisor é para DENTRO</strong> (ele cabe dentro do número, dividindo certinho).</p>
+        <p>É múltiplo <em>e</em> divisor ao mesmo tempo? Se a divisão dá <strong>resto 0</strong>, então o de baixo é divisor e o de cima é múltiplo. Ex.: 12 ÷ 3 = 4 (resto 0) → 3 é divisor de 12, e 12 é múltiplo de 3.</p>
+      </div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🔁 Gerador de múltiplos</h4>
+      <p class="sub">Digite um número e veja os primeiros múltiplos dele aparecerem.</p>
+      <div class="campo">
+        <label for="mult-n">Número:</label>
+        <input type="number" id="mult-n" value="4" min="1" max="999">
+        <button class="btn" id="mult-btn">Gerar múltiplos</button>
+      </div>
+      <div class="saida" id="mult-out"></div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🧩 Caçador de divisores (aos pares!)</h4>
+      <p class="sub">Um macete poderoso: os divisores aparecem em duplas que, multiplicadas, dão o número.</p>
+      <div class="campo">
+        <label for="div-n">Número:</label>
+        <input type="number" id="div-n" value="24" min="1" max="9999">
+        <button class="btn" id="div-btn">Encontrar divisores</button>
+      </div>
+      <div class="saida" id="div-out"></div>
+    </div>
+
+    <h3 class="mini reveal" style="margin-top:26px"><span class="tag">Macetes de ouro</span> Critérios de divisibilidade</h3>
+    <div class="card reveal">
+      <p>São truques para descobrir se um número é divisível por outro <strong>sem precisar fazer a conta</strong>. Guarde esta tabela com carinho:</p>
+      <table class="tbl">
+        <tr><th>Divisível por</th><th>Regra (o macete)</th><th>Exemplo</th></tr>
+        <tr><td class="k">2</td><td>Termina em <strong>0, 2, 4, 6 ou 8</strong> (é par).</td><td>3<strong>4</strong> ✓ · 2<strong>7</strong> ✗</td></tr>
+        <tr><td class="k">3</td><td>A <strong>soma dos algarismos</strong> é divisível por 3.</td><td>4<strong>2</strong> → 4+2=6 ✓</td></tr>
+        <tr><td class="k">4</td><td>Os <strong>dois últimos algarismos</strong> formam um número divisível por 4.</td><td>1<strong>16</strong> → 16 ✓</td></tr>
+        <tr><td class="k">5</td><td>Termina em <strong>0 ou 5</strong>.</td><td>4<strong>5</strong> ✓ · 9<strong>0</strong> ✓</td></tr>
+        <tr><td class="k">6</td><td>É divisível por <strong>2 e por 3</strong> ao mesmo tempo.</td><td>4<strong>8</strong> (par e 4+8=12) ✓</td></tr>
+        <tr><td class="k">9</td><td>A <strong>soma dos algarismos</strong> é divisível por 9.</td><td>8<strong>1</strong> → 8+1=9 ✓</td></tr>
+        <tr><td class="k">10</td><td>Termina em <strong>0</strong>.</td><td>7<strong>0</strong> ✓ · 3<strong>5</strong> ✗</td></tr>
+      </table>
+      <div class="nota"><b>Sacou o padrão?</b> Divisibilidade por 2, 5 e 10 você olha o <b>final</b> do número. Por 3 e 9 você <b>soma os algarismos</b>. Por 6, junta as regras do 2 e do 3.</div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>✅ Testador de divisibilidade</h4>
+      <p class="sub">Digite um número e veja, um por um, quais regras ele obedece.</p>
+      <div class="campo">
+        <label for="teste-n">Número:</label>
+        <input type="number" id="teste-n" value="360" min="1" max="999999">
+        <button class="btn" id="teste-btn">Testar</button>
+      </div>
+      <div class="saida" id="teste-out"></div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🎯 Jogo: Caça aos Múltiplos</h4>
+      <p class="sub">Escolha um número e clique em TODOS os múltiplos dele no tabuleiro. Erre e a casa treme!</p>
+      <div class="alvos" id="alvos"></div>
+      <div class="grade-jogo" id="grade-jogo"></div>
+      <div class="placar" id="placar"></div>
+      <div class="win" id="win">🎉 Mandou bem! Você achou todos os múltiplos!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PROPRIEDADES DA IGUALDADE ============ -->
+<section class="bloco" id="igual">
+  <div class="wrap">
+    <div class="cab reveal"><span class="num">2</span><h2 class="ttl">Propriedades da Igualdade</h2></div>
+
+    <div class="card reveal">
+      <p>O sinal de <strong>igual (=)</strong> não quer dizer "a resposta é...". Ele quer dizer que os <strong>dois lados valem exatamente a mesma coisa</strong>. Pense numa <strong>balança em equilíbrio</strong>: se um prato tem 8, o outro também tem 8.</p>
+      <div class="formula">lado esquerdo &nbsp;=&nbsp; lado direito<small>os dois pratos da balança estão equilibrados</small></div>
+      <div class="macete"><span class="lbl">★ Macete de ouro</span>
+        <p><strong>O que você faz de um lado, tem que fazer do outro!</strong> Some, subtraia, multiplique ou divida — desde que faça <em>a mesma coisa</em> nos dois lados, a balança continua equilibrada e a igualdade continua verdadeira.</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="mini"><span class="tag">As propriedades</span></div>
+      <div class="grid2">
+        <div class="ex"><div class="tt">Reflexiva</div><p>Todo número é igual a ele mesmo.</p><p><strong>a = a</strong> &nbsp;(ex.: 7 = 7)</p></div>
+        <div class="ex"><div class="tt">Simétrica</div><p>Se um lado é igual ao outro, pode inverter.</p><p>Se <strong>a = b</strong>, então <strong>b = a</strong>.</p></div>
+        <div class="ex"><div class="tt">Transitiva</div><p>Se dois valem o mesmo terceiro, valem entre si.</p><p>Se <strong>a = b</strong> e <strong>b = c</strong>, então <strong>a = c</strong>.</p></div>
+        <div class="ex"><div class="tt">Aditiva / Subtrativa</div><p>Somar (ou subtrair) o mesmo dos dois lados mantém a igualdade.</p><p>Se <strong>a = b</strong>, então <strong>a + c = b + c</strong>.</p></div>
+        <div class="ex"><div class="tt">Multiplicativa</div><p>Multiplicar os dois lados pelo mesmo número mantém a igualdade.</p><p>Se <strong>a = b</strong>, então <strong>a × c = b × c</strong>.</p></div>
+        <div class="ex"><div class="tt">Divisiva</div><p>Dividir os dois lados pelo mesmo número (diferente de 0) mantém a igualdade.</p><p>Se <strong>a = b</strong>, então <strong>a ÷ c = b ÷ c</strong>.</p></div>
+      </div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>⚖️ Balança em equilíbrio</h4>
+      <p class="sub">Faça a mesma operação nos dois lados e veja: a balança NUNCA desequilibra.</p>
+      <div class="bal">
+        <div class="beam-wrap" id="beam-wrap"></div>
+        <div class="eq-big" id="bal-eq">10 = 10</div>
+        <div class="ok-msg" id="bal-msg">Equilibrado ✓</div>
+      </div>
+      <div class="campo" style="justify-content:center">
+        <button class="btn" data-op="+">+ 5 nos dois lados</button>
+        <button class="btn" data-op="-">− 5 nos dois lados</button>
+        <button class="btn" data-op="*">× 2 nos dois lados</button>
+        <button class="btn" data-op="/">÷ 2 nos dois lados</button>
+        <button class="btn ghost" id="bal-reset">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <p>Essas propriedades são a <strong>chave para resolver equações</strong>. Quer achar o valor de <strong>x</strong>? É só deixar o x sozinho de um lado, sempre fazendo a mesma operação dos dois lados.</p>
+      <div class="ex">
+        <div class="tt">✎ Exemplo: x + 5 = 12</div>
+        <div class="passo">Queremos o x sozinho. Ele está somado com 5, então vamos <strong>subtrair 5 dos dois lados</strong>:</div>
+        <div class="passo">x + 5 <strong>− 5</strong> = 12 <strong>− 5</strong></div>
+        <div class="passo">x = 7</div>
+        <span class="res">x = 7</span>
+      </div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🧠 Resolvedor passo a passo</h4>
+      <p class="sub">Um novo desafio a cada clique. Tente resolver de cabeça e depois confira o passo a passo!</p>
+      <div class="eq-big" id="solve-eq" style="font-size:1.5rem">x + 5 = 12</div>
+      <div class="campo" style="justify-content:center">
+        <button class="btn" id="solve-show">Mostrar passo a passo</button>
+        <button class="btn ghost" id="solve-new">Novo desafio</button>
+      </div>
+      <div class="saida" id="solve-out" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. REPARTIÇÃO EM PARTES DESIGUAIS ============ -->
+<section class="bloco" id="repart">
+  <div class="wrap">
+    <div class="cab reveal"><span class="num">3</span><h2 class="ttl">Repartir um Todo em Partes Desiguais</h2></div>
+
+    <div class="card reveal">
+      <p>Nem sempre dividimos as coisas em partes iguais. Às vezes o total deve ser repartido seguindo uma <strong>razão</strong> (uma proporção). Exemplo clássico:</p>
+      <div class="nota"><b>Problema:</b> Repartir <b>R$ 100,00</b> entre dois amigos na razão <b>2 para 3</b> (2 : 3). Quanto cada um recebe?</div>
+      <div class="macete"><span class="lbl">★ Macete dos "pedaços"</span>
+        <p><strong>1º)</strong> Some os termos da razão para descobrir em quantos pedaços iguais o todo se divide: <strong>2 + 3 = 5 pedaços</strong>.</p>
+        <p><strong>2º)</strong> Descubra quanto vale <strong>1 pedaço</strong>: todo ÷ pedaços = <strong>100 ÷ 5 = 20</strong>.</p>
+        <p><strong>3º)</strong> Multiplique cada termo pelo valor do pedaço:</p>
+        <ul class="lista">
+          <li>Parte 1 = <strong>2 × 20 = 40</strong></li>
+          <li>Parte 2 = <strong>3 × 20 = 60</strong></li>
+        </ul>
+        <p><strong>Confira:</strong> 40 + 60 = 100 ✓ (bateu com o total!)</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="mini"><span class="tag">Duas razões diferentes</span> Cuidado para não confundir!</div>
+      <div class="grid2">
+        <div class="ex"><div class="tt">Razão entre as partes</div><p>Compara uma parte com a outra.</p><p>40 : 60 = <strong>2 : 3</strong></p></div>
+        <div class="ex"><div class="tt">Razão de uma parte com o todo</div><p>Compara uma parte com o total.</p><p>40 : 100 = <strong>2 : 5</strong> &nbsp;e&nbsp; 60 : 100 = <strong>3 : 5</strong></p></div>
+      </div>
+      <div class="nota">Repare: <b>2 : 5</b> e <b>3 : 5</b> — o "5" (soma dos termos) vira o <b>todo</b>. E 2/5 + 3/5 = 5/5 = <b>1 todo inteiro</b>. Tudo se encaixa!</div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🍫 Repartidor interativo</h4>
+      <p class="sub">Escolha o total e a razão. Veja as partes, a barra colorida e as razões se ajustarem na hora.</p>
+      <div class="campo">
+        <label for="rep-total">Total a repartir:</label>
+        <input type="number" id="rep-total" value="100" min="1" max="100000">
+      </div>
+      <div class="slider"><label style="min-width:74px;font-weight:700;color:var(--vinho)">Parte 1</label>
+        <input type="range" id="rep-a" min="1" max="9" value="2"><span class="val" id="rep-a-v">2</span></div>
+      <div class="slider"><label style="min-width:74px;font-weight:700;color:var(--vinho)">Parte 2</label>
+        <input type="range" id="rep-b" min="1" max="9" value="3"><span class="val" id="rep-b-v">3</span></div>
+      <div class="barra" id="rep-barra"></div>
+      <div class="legenda">
+        <span><span class="sw" style="background:var(--vermelho-vivo)"></span> Parte 1</span>
+        <span><span class="sw" style="background:var(--vinho)"></span> Parte 2</span>
+      </div>
+      <div class="res-grid">
+        <div class="res-box"><div class="lab">Parte 1</div><div class="big" id="rep-p1">40</div></div>
+        <div class="res-box"><div class="lab">Parte 2</div><div class="big" id="rep-p2">60</div></div>
+      </div>
+      <div class="saida" id="rep-out" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="mini"><span class="tag">Treine</span> Mais exemplos resolvidos</div>
+      <div class="ex">
+        <div class="tt">✎ Repartir 45 figurinhas entre Ana e Bia na razão 4 : 5</div>
+        <div class="passo">Pedaços: 4 + 5 = 9</div>
+        <div class="passo">Valor de 1 pedaço: 45 ÷ 9 = 5</div>
+        <div class="passo">Ana = 4 × 5 = 20 &nbsp;·&nbsp; Bia = 5 × 5 = 25</div>
+        <span class="res">Ana 20 e Bia 25 (20 + 25 = 45 ✓)</span>
+      </div>
+      <div class="ex">
+        <div class="tt">✎ Um barbante de 60 cm cortado na razão 1 : 3</div>
+        <div class="passo">Pedaços: 1 + 3 = 4</div>
+        <div class="passo">Valor de 1 pedaço: 60 ÷ 4 = 15</div>
+        <div class="passo">Parte menor = 1 × 15 = 15 cm &nbsp;·&nbsp; Parte maior = 3 × 15 = 45 cm</div>
+        <span class="res">15 cm e 45 cm (15 + 45 = 60 ✓)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESUMO DOS MACETES ============ -->
+<section class="bloco">
+  <div class="wrap">
+    <div class="card reveal" style="background:linear-gradient(160deg,#fff,var(--rosa))">
+      <div class="mini"><span class="tag">Leve para a prova</span> Os macetes em 30 segundos</div>
+      <ul class="lista">
+        <li><strong>Múltiplos</strong> crescem (multiplica); <strong>divisores</strong> cabem dentro (resto 0). Ache divisores <strong>aos pares</strong>.</li>
+        <li><strong>Divisibilidade:</strong> por 2, 5, 10 olhe o <strong>final</strong>; por 3 e 9 <strong>some os algarismos</strong>; por 6 junte 2 e 3.</li>
+        <li><strong>Igualdade:</strong> o que fizer de um lado, faça do outro — a balança fica equilibrada.</li>
+        <li><strong>Repartição:</strong> some os termos da razão = nº de pedaços; 1 pedaço = todo ÷ soma; multiplique cada termo.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div><b>Prof. Jardel A. Leite</b> · Matemática — 6º ano</div>
+    <div class="tags"><span>Múltiplos & Divisores</span><span>Igualdade</span><span>Razão & Repartição</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function mdc(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
+  function numfmt(n){
+    if(Number.isInteger(n)) return n.toLocaleString('pt-BR');
+    return (Math.round(n*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2});
+  }
+
+  /* ---------- 1. Gerador de múltiplos ---------- */
+  function gerarMultiplos(){
+    var n=parseInt($('mult-n').value,10);
+    var out=$('mult-out');
+    if(!n||n<1){out.innerHTML='<span style="color:var(--tinta-suave)">Digite um número inteiro maior que 0.</span>';return;}
+    var html='<p style="font-weight:700;color:var(--vinho);margin-bottom:6px">Múltiplos de '+n+':</p>';
+    html+='<span class="pill zero">0</span>';
+    for(var k=1;k<=12;k++){ html+='<span class="pill">'+numfmt(n*k)+'</span>'; }
+    html+='<p style="margin-top:10px;color:var(--tinta-suave);font-size:.9rem">... e continua para sempre! (são infinitos). Cada um é '+n+' \u00d7 (0, 1, 2, 3 ...).</p>';
+    out.innerHTML=html;
+  }
+  $('mult-btn').addEventListener('click',gerarMultiplos);
+  $('mult-n').addEventListener('keyup',function(e){if(e.key==='Enter')gerarMultiplos();});
+
+  /* ---------- 1. Divisores aos pares ---------- */
+  function acharDivisores(){
+    var n=parseInt($('div-n').value,10);
+    var out=$('div-out');
+    if(!n||n<1){out.innerHTML='<span style="color:var(--tinta-suave)">Digite um número inteiro maior que 0.</span>';return;}
+    var pares=[],divs=[];
+    for(var i=1;i*i<=n;i++){
+      if(n%i===0){ var j=n/i; pares.push([i,j]); }
+    }
+    pares.forEach(function(p){ divs.push(p[0]); if(p[0]!==p[1]) divs.push(p[1]); });
+    divs.sort(function(a,b){return a-b;});
+    var html='<p style="font-weight:700;color:var(--vinho);margin-bottom:6px">Divisores de '+n+' (aos pares):</p>';
+    pares.forEach(function(p){
+      html+='<span class="pill">'+p[0]+' \u00d7 '+p[1]+' = '+numfmt(n)+'</span>';
+    });
+    html+='<p style="margin:10px 0 4px;font-weight:700;color:var(--vinho)">Lista completa ('+divs.length+' divisores):</p>';
+    divs.forEach(function(d){ html+='<span class="pill">'+d+'</span>'; });
+    out.innerHTML=html;
+  }
+  $('div-btn').addEventListener('click',acharDivisores);
+  $('div-n').addEventListener('keyup',function(e){if(e.key==='Enter')acharDivisores();});
+
+  /* ---------- 1. Testador de divisibilidade ---------- */
+  function somaAlg(n){var s=0;n=Math.abs(n);while(n>0){s+=n%10;n=Math.floor(n/10);}return s;}
+  function testar(){
+    var n=parseInt($('teste-n').value,10);
+    var out=$('teste-out');
+    if(!n||n<1){out.innerHTML='<span style="color:var(--tinta-suave)">Digite um número inteiro maior que 0.</span>';return;}
+    var ult=n%10, dois=n%100, s=somaAlg(n);
+    var regras=[
+      {d:2, ok:(n%2===0), txt:'termina em '+ult+' \u2192 '+(n%2===0?'é par':'é ímpar')},
+      {d:3, ok:(s%3===0), txt:'soma dos algarismos = '+s+' '+(s%3===0?'(divisível por 3)':'(não divisível por 3)')},
+      {d:4, ok:(dois%4===0), txt:'dois últimos algarismos = '+dois+' '+(dois%4===0?'(divisível por 4)':'(não divisível por 4)')},
+      {d:5, ok:(n%5===0), txt:'termina em '+ult+' \u2192 '+(n%5===0?'é 0 ou 5':'não é 0 nem 5')},
+      {d:6, ok:(n%2===0&&s%3===0), txt:'é par? '+(n%2===0?'sim':'não')+' · divisível por 3? '+(s%3===0?'sim':'não')},
+      {d:9, ok:(s%9===0), txt:'soma dos algarismos = '+s+' '+(s%9===0?'(divisível por 9)':'(não divisível por 9)')},
+      {d:10, ok:(n%10===0), txt:'termina em '+ult+' \u2192 '+(n%10===0?'é 0':'não é 0')}
+    ];
+    var html='<p style="font-weight:700;color:var(--vinho);margin-bottom:8px">O número '+numfmt(n)+' é divisível por:</p>';
+    regras.forEach(function(r){
+      html+='<div class="check '+(r.ok?'sim':'nao')+'"><span class="b">'+(r.ok?'\u2713':'\u2717')+'</span>'+
+            '<span class="txt"><b>'+r.d+'</b> &mdash; '+r.txt+'</span></div>';
+    });
+    out.innerHTML=html;
+  }
+  $('teste-btn').addEventListener('click',testar);
+  $('teste-n').addEventListener('keyup',function(e){if(e.key==='Enter')testar();});
+
+  /* ---------- 1. Jogo caça aos múltiplos ---------- */
+  var alvoAtual=3, MAXJ=40;
+  function montarAlvos(){
+    var cont=$('alvos');cont.innerHTML='';
+    [2,3,4,5,6,7,8,9].forEach(function(v){
+      var b=document.createElement('button');
+      b.className='alvo'+(v===alvoAtual?' on':'');b.textContent=v;
+      b.addEventListener('click',function(){alvoAtual=v;montarAlvos();montarGrade();});
+      cont.appendChild(b);
+    });
+  }
+  function montarGrade(){
+    var g=$('grade-jogo');g.innerHTML='';
+    $('win').classList.remove('show');
+    var total=Math.floor(MAXJ/alvoAtual), achou=0;
+    for(var i=1;i<=MAXJ;i++){
+      (function(i){
+        var c=document.createElement('div');c.className='cel';c.textContent=i;
+        c.addEventListener('click',function(){
+          if(c.classList.contains('ok'))return;
+          if(i%alvoAtual===0){
+            c.classList.add('ok');achou++;
+            $('placar').textContent='Encontrados: '+achou+' de '+total;
+            if(achou===total){$('win').classList.add('show');}
+          }else{
+            c.classList.remove('err');void c.offsetWidth;c.classList.add('err');
+          }
+        });
+        g.appendChild(c);
+      })(i);
+    }
+    $('placar').textContent='Encontrados: 0 de '+total+' (múltiplos de '+alvoAtual+' até '+MAXJ+')';
+  }
+  montarAlvos();montarGrade();
+
+  /* ---------- 2. Balança ---------- */
+  var balL=10, balR=10;
+  function beamSVG(tilt){
+    // tilt em graus (aqui sempre 0, pois L===R)
+    return '<svg viewBox="0 0 260 120" width="260" height="120" xmlns="http://www.w3.org/2000/svg">'+
+      '<line x1="130" y1="18" x2="130" y2="96" stroke="#7d0d12" stroke-width="5" stroke-linecap="round"/>'+
+      '<g transform="rotate('+tilt+' 130 26)">'+
+        '<line x1="40" y1="26" x2="220" y2="26" stroke="#d11f27" stroke-width="6" stroke-linecap="round"/>'+
+        '<path d="M40 26 L22 60 L58 60 Z" fill="#ffe6e6" stroke="#d11f27" stroke-width="2"/>'+
+        '<path d="M220 26 L202 60 L238 60 Z" fill="#ffe6e6" stroke="#d11f27" stroke-width="2"/>'+
+        '<circle cx="40" cy="26" r="5" fill="#7d0d12"/><circle cx="220" cy="26" r="5" fill="#7d0d12"/>'+
+      '</g>'+
+      '<path d="M104 96 L156 96 L168 108 L92 108 Z" fill="#7d0d12"/>'+
+    '</svg>';
+  }
+  function pintaBal(){
+    $('beam-wrap').innerHTML=beamSVG(0);
+    $('bal-eq').textContent=numfmt(balL)+' = '+numfmt(balR);
+    var msg=$('bal-msg');
+    if(balL===balR){msg.textContent='Equilibrado \u2713';msg.style.color='#1f9d55';}
+    else{msg.textContent='Desequilibrou!';msg.style.color='#d11f27';}
+  }
+  document.querySelectorAll('[data-op]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var op=btn.getAttribute('data-op');
+      if(op==='+'){balL+=5;balR+=5;}
+      else if(op==='-'){balL-=5;balR-=5;}
+      else if(op==='*'){balL*=2;balR*=2;}
+      else if(op==='/'){balL/=2;balR/=2;}
+      pintaBal();
+    });
+  });
+  $('bal-reset').addEventListener('click',function(){balL=10;balR=10;pintaBal();});
+  pintaBal();
+
+  /* ---------- 2. Resolvedor passo a passo ---------- */
+  var desafio={eq:'x + 5 = 12',
+    passos:['O x está somado com 5. Vamos <b>subtrair 5</b> dos dois lados:','x + 5 \u2212 5 = 12 \u2212 5','x = 7'],
+    prop:'propriedade subtrativa', x:7};
+  function novoDesafio(){
+    var tipo=Math.floor(Math.random()*3), x, a, b, c, eq, passos, prop;
+    if(tipo===0){ // x + b = c  -> subtrair b
+      x=1+Math.floor(Math.random()*9); b=2+Math.floor(Math.random()*8); c=x+b;
+      eq='x + '+b+' = '+c;
+      passos=['O x está somado com '+b+'. Vamos <b>subtrair '+b+'</b> dos dois lados:',
+              'x + '+b+' \u2212 '+b+' = '+c+' \u2212 '+b, 'x = '+x];
+      prop='propriedade subtrativa';
+    }else if(tipo===1){ // x - b = c -> somar b
+      b=2+Math.floor(Math.random()*8); x=3+Math.floor(Math.random()*9); c=x-b;
+      eq='x \u2212 '+b+' = '+c;
+      passos=['O x está subtraído de '+b+'. Vamos <b>somar '+b+'</b> nos dois lados:',
+              'x \u2212 '+b+' + '+b+' = '+c+' + '+b, 'x = '+x];
+      prop='propriedade aditiva';
+    }else{ // a*x = c -> dividir por a
+      a=2+Math.floor(Math.random()*5); x=2+Math.floor(Math.random()*9); c=a*x;
+      eq=a+'x = '+c;
+      passos=['O x está multiplicado por '+a+'. Vamos <b>dividir por '+a+'</b> nos dois lados:',
+              a+'x \u00f7 '+a+' = '+c+' \u00f7 '+a, 'x = '+x];
+      prop='propriedade divisiva';
+    }
+    desafio={eq:eq,passos:passos,prop:prop,x:x};
+    $('solve-eq').textContent=eq;
+    var o=$('solve-out');o.style.display='none';o.innerHTML='';
+  }
+  $('solve-new').addEventListener('click',novoDesafio);
+  $('solve-show').addEventListener('click',function(){
+    if(!desafio)return;
+    var o=$('solve-out');o.style.display='block';
+    var html='<p style="font-weight:700;color:var(--vinho)">Usando a '+desafio.prop+':</p>';
+    desafio.passos.forEach(function(p){ html+='<div class="passo">'+p+'</div>'; });
+    html+='<span class="res">x = '+desafio.x+'</span>';
+    o.innerHTML=html;
+  });
+
+  /* ---------- 3. Repartidor ---------- */
+  function repartir(){
+    var total=parseFloat(($('rep-total').value+'').replace(',','.'));
+    var a=parseInt($('rep-a').value,10), b=parseInt($('rep-b').value,10);
+    $('rep-a-v').textContent=a;$('rep-b-v').textContent=b;
+    if(!total||total<=0){total=0;}
+    var soma=a+b, unidade=total/soma, p1=a*unidade, p2=b*unidade;
+    // barra
+    var barra=$('rep-barra');barra.innerHTML='';
+    for(var i=0;i<a;i++){var s=document.createElement('div');s.className='seg p1';barra.appendChild(s);}
+    for(var j=0;j<b;j++){var s2=document.createElement('div');s2.className='seg p2';barra.appendChild(s2);}
+    $('rep-p1').textContent=numfmt(p1);
+    $('rep-p2').textContent=numfmt(p2);
+    // razões simplificadas
+    var g=mdc(a,b);
+    var rpp=(a/g)+' : '+(b/g);
+    var g1=mdc(a,soma), g2=mdc(b,soma);
+    var r1=(a/g1)+' : '+(soma/g1), r2=(b/g2)+' : '+(soma/g2);
+    var exato=Number.isInteger(unidade);
+    var html='';
+    html+='<div class="passo">Pedaços iguais: '+a+' + '+b+' = <b>'+soma+'</b></div>';
+    html+='<div class="passo">Valor de 1 pedaço: '+numfmt(total)+' \u00f7 '+soma+' = <b>'+numfmt(unidade)+'</b>'+(exato?'':' (não deu divisão exata)')+'</div>';
+    html+='<div class="passo">Parte 1 = '+a+' \u00d7 '+numfmt(unidade)+' = <b>'+numfmt(p1)+'</b> &nbsp;·&nbsp; Parte 2 = '+b+' \u00d7 '+numfmt(unidade)+' = <b>'+numfmt(p2)+'</b></div>';
+    html+='<div style="margin-top:8px">'+
+          '<span class="pill">parte : parte = '+rpp+'</span>'+
+          '<span class="pill">parte 1 : todo = '+r1+'</span>'+
+          '<span class="pill">parte 2 : todo = '+r2+'</span></div>';
+    $('rep-out').innerHTML=html;
+  }
+  ['rep-total','rep-a','rep-b'].forEach(function(id){
+    $(id).addEventListener('input',repartir);
+  });
+  repartir();
+
+  /* ---------- reveal on scroll ---------- */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  /* ---------- nav ativo ---------- */
+  var secs=['mult','igual','repart'].map(function(id){return document.getElementById(id);});
+  var links={};document.querySelectorAll('.menu a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var navio=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        Object.keys(links).forEach(function(k){links[k].classList.remove('on');});
+        if(links[e.target.id])links[e.target.id].classList.add('on');
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)navio.observe(s);});
+
+  // primeiras saídas
+  gerarMultiplos();acharDivisores();testar();
+})();
+</script>
+</body>
+</html>

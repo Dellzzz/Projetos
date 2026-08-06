@@ -44,6 +44,15 @@
   .item-link { display: flex; align-items: center; gap: 12px; background: var(--papel); border: 2px solid var(--linha); padding: 18px 24px; border-radius: 14px; font-size: 1.2rem; font-weight: 700; color: var(--vinho); transition: all 0.2s; text-decoration: none; }
   .item-link::before { content: "📄"; font-size: 1.2rem; }
   .item-link:hover { background: var(--vermelho); color: #fff; border-color: var(--vermelho); transform: translateX(6px); }
+  
+  .titulo-bimestre {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--vinho);
+    font-size: 1.3rem;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    padding-left: 5px;
+  }
 </style>
 </head>
 <body>
@@ -75,21 +84,14 @@
 </section>
 
 <script>
-  // Script de Proteção e Boas-Vindas
-  
-  // 1. Verifica se existe autorização salva no navegador para o 7º Ano
   const nomeAlunoLogado = localStorage.getItem('acesso_turma_7');
-
   if (!nomeAlunoLogado) {
-    // Se NÃO tiver o nome, ele tenta dar um "espertinho", voltamos ele para o início:
     alert("Acesso Negado! Identifique-se na página inicial primeiro.");
     window.location.href = "index.html";
   } else {
-    // Se tiver o nome, escreve na tela!
     document.getElementById('mensagemBoasVindas').innerText = "Bem-vindo(a), " + nomeAlunoLogado + "!";
   }
 </script>
-
 
 <section class="painel-conteudo">
   <div class="wrap">
@@ -104,6 +106,10 @@
       </summary>
       <div class="acordeao-conteudo">
         <a href="revisao-7.html" class="item-link">Resumo e Revisão do 7º Ano</a>
+        
+        <h3 class="titulo-bimestre">3º Bimestre</h3>
+        <a href="conteudos/7 ano/matematica/aula-7ano-fracoes-sequencias-proporcionalidade.html" class="item-link">Matemática: Frações, Sequências e Proporcionalidade</a>
+        <a href="conteudos/7 ano/geometria/aula-7ano-angulos-paralelas-poligonos.html" class="item-link">Geometria: Ângulos, Paralelas e Polígonos</a>
       </div>
     </details>
 

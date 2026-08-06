@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática 7º ano · Frações, Sequências e Proporcionalidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#7d0d12; --vermelho:#d11f27; --vermelho-vivo:#ef3b3b; --rosa:#ffe6e6; --rosa-forte:#ffd0d0;
+  --papel:#fff7f6; --branco:#fff; --tinta:#2c2120; --tinta-suave:#8a6f6d; --linha:#f0d3d3;
+  --grade:rgba(209,31,39,.06); --verde:#1f9d55;
+  --sombra:0 10px 30px rgba(125,13,18,.10); --sombra-sm:0 4px 14px rgba(125,13,18,.08);
+  --r:18px; --r-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.65;
+  background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);
+  background-size:26px 26px;}
+h1,h2,h3,.disp{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.topo{position:sticky;top:0;z-index:50;background:rgba(255,247,246,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:700;color:var(--vinho);font-size:1.15rem}
+.logo .n{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--vermelho);color:#fff;box-shadow:var(--sombra-sm)}
+.menu{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.menu a{font-size:.9rem;font-weight:700;color:var(--tinta-suave);text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
+.menu a:hover,.menu a.on{color:var(--vinho);background:var(--rosa)}
+.hero{padding:56px 0 26px}
+.eyebrow{display:inline-block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--vermelho);background:var(--rosa);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);color:var(--vinho);margin:18px 0 10px}
+.hero p.lead{font-size:1.12rem;color:var(--tinta-suave);max-width:60ch;font-weight:600}
+.prof{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:#fff;border:1px solid var(--linha);padding:8px 15px 8px 8px;border-radius:999px;box-shadow:var(--sombra-sm);font-weight:800;color:var(--vinho)}
+.prof .av{width:32px;height:32px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-size:.9rem}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.92rem;color:var(--tinta);box-shadow:var(--sombra-sm)}
+.chip b{color:var(--vermelho)}
+.bloco{padding:34px 0 12px}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.num{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(150deg,var(--vermelho),var(--vinho));color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:1.3rem;box-shadow:var(--sombra-sm)}
+.ttl{font-size:clamp(1.4rem,3.4vw,1.9rem);color:var(--vinho)}
+.card{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:22px;box-shadow:var(--sombra);margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{font-size:1.12rem;color:var(--vinho);display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.tag{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--vermelho);padding:3px 9px;border-radius:999px}
+p{margin:.5em 0}strong{color:var(--vinho)}
+.formula{background:linear-gradient(150deg,var(--vinho),#5c090d);color:#fff;border-radius:var(--r-sm);padding:14px 18px;font-family:'Fredoka';font-size:1.15rem;text-align:center;margin:12px 0;letter-spacing:.02em}
+.formula small{display:block;font-family:'Nunito';font-weight:600;opacity:.85;font-size:.8rem;margin-top:4px;letter-spacing:0}
+.nota{background:var(--rosa);border-left:5px solid var(--vermelho);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:13px 16px;margin:14px 0}
+.nota b,.nota strong{color:var(--vinho)}
+.macete{background:linear-gradient(150deg,#fff,var(--rosa));border:2px dashed var(--vermelho);border-radius:var(--r-sm);padding:15px 18px;margin:15px 0;position:relative}
+.macete .lbl{position:absolute;top:-12px;left:16px;background:var(--vermelho);color:#fff;font-family:'Fredoka';font-size:.82rem;padding:2px 12px;border-radius:999px;box-shadow:var(--sombra-sm)}
+.macete p{margin:.35em 0}
+ul.lista{list-style:none;margin:8px 0}
+ul.lista li{padding:5px 0 5px 26px;position:relative}
+ul.lista li::before{content:"\2192";position:absolute;left:0;color:var(--vermelho);font-weight:800}
+.ex{background:#fffdfd;border:1px solid var(--linha);border-radius:var(--r-sm);padding:14px 16px;margin:12px 0}
+.ex .tt{font-weight:800;color:var(--vinho);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.passo{padding:3px 0 3px 22px;position:relative;color:var(--tinta)}
+.passo::before{content:"\270e";position:absolute;left:0;color:var(--vermelho)}
+.res{margin-top:8px;background:var(--vinho);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800;display:inline-block}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.96rem}
+.tbl th,.tbl td{border:1px solid var(--linha);padding:9px 11px;text-align:left}
+.tbl th{background:var(--vinho);color:#fff;font-family:'Fredoka';font-weight:600}
+.tbl tr:nth-child(even) td{background:#fff5f5}
+.tool{background:linear-gradient(160deg,#fff,#fff9f9);border:1px solid var(--rosa-forte);border-radius:var(--r);padding:20px;box-shadow:var(--sombra);margin:16px 0}
+.tool h4{font-family:'Fredoka';color:var(--vinho);font-size:1.1rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tool .sub{color:var(--tinta-suave);font-size:.9rem;font-weight:600;margin-bottom:14px}
+.campo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.campo label{font-weight:700;color:var(--vinho)}
+input[type=number]{font-family:'Fredoka';font-size:1.05rem;width:88px;padding:9px 12px;border:2px solid var(--linha);border-radius:10px;background:#fff;color:var(--tinta);text-align:center}
+input[type=number]:focus{outline:none;border-color:var(--vermelho)}
+select{font-family:'Fredoka';font-size:1.1rem;padding:9px 10px;border:2px solid var(--linha);border-radius:10px;background:#fff;color:var(--vinho);cursor:pointer}
+.btn{font-family:'Fredoka';font-size:.98rem;font-weight:600;background:var(--vermelho);color:#fff;border:none;padding:10px 18px;border-radius:11px;cursor:pointer;box-shadow:var(--sombra-sm);transition:.15s}
+.btn:hover{background:var(--vermelho-vivo);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:var(--vinho);border:2px solid var(--linha)}
+.btn.ghost:hover{border-color:var(--vermelho);background:var(--rosa)}
+.btn.sel{background:var(--vinho)}
+.saida{margin-top:14px;background:#fff;border:1px dashed var(--rosa-forte);border-radius:var(--r-sm);padding:14px 16px;min-height:20px}
+.pill{display:inline-flex;align-items:center;justify-content:center;font-family:'Fredoka';font-weight:600;background:var(--rosa);color:var(--vinho);border:1px solid var(--rosa-forte);border-radius:9px;padding:6px 11px;margin:4px 4px 0 0;font-size:1rem}
+.slider{display:flex;align-items:center;gap:12px;margin:8px 0}
+.slider input[type=range]{flex:1;accent-color:var(--vermelho);height:6px}
+.slider .val{font-family:'Fredoka';color:#fff;background:var(--vermelho);min-width:38px;text-align:center;border-radius:8px;padding:3px 8px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px;font-family:'Fredoka';line-height:1.15}
+.frac .n{border-bottom:2px solid currentColor;padding:0 6px}
+.frac .d{padding:0 6px}
+.big-op{font-family:'Fredoka';font-size:1.4rem;color:var(--vinho);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;margin:6px 0}
+.modo-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.barraf{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--linha);margin:10px 0;max-width:420px}
+.barraf .u{flex:1;border-right:2px solid #fff}
+.barraf .u:last-child{border-right:none}
+.barraf .u.on{background:var(--vermelho-vivo)}
+.barraf .u.off{background:var(--rosa)}
+/* regra de três */
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:420px;border:1px solid var(--linha);border-radius:12px;overflow:hidden;margin:10px 0}
+.rt .h{background:var(--vinho);color:#fff;font-family:'Fredoka';padding:8px;text-align:center}
+.rt .c{padding:10px;display:flex;justify-content:center;align-items:center;border-top:1px solid var(--linha);background:#fff}
+.rt .c input{width:80px}
+.rt .xbox{font-family:'Fredoka';font-size:1.3rem;color:var(--vermelho);background:var(--rosa)}
+/* visualizador proporcao */
+.pv-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.pv-box{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px;text-align:center}
+.pv-box .lab{font-size:.8rem;color:var(--tinta-suave);font-weight:700}
+.pv-box .big{font-family:'Fredoka';font-size:1.7rem;color:var(--vinho)}
+.pv-bar{height:12px;border-radius:6px;background:var(--rosa);margin-top:8px;overflow:hidden}
+.pv-bar i{display:block;height:100%;background:var(--vermelho);transition:width .2s}
+.inv{background:var(--vinho);color:#fff;border-radius:10px;padding:10px 14px;text-align:center;font-family:'Fredoka';margin-top:6px}
+/* quiz */
+.quiz{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:16px}
+.quiz .q{font-weight:800;color:var(--tinta);font-size:1.05rem;margin-bottom:12px}
+.quiz .fb{margin-top:12px;font-weight:800;min-height:22px}
+.quiz .fb.ok{color:var(--verde)}.quiz .fb.no{color:var(--vermelho)}
+.placar{font-weight:800;color:var(--vinho);margin-top:8px}
+.rodape{margin-top:40px;background:var(--vinho);color:#fff}
+.rodape .wrap{padding:30px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.rodape b{font-family:'Fredoka'}
+.rodape .tags{display:flex;gap:8px;flex-wrap:wrap}
+.rodape .tags span{background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s cubic-bezier(.2,.7,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+@media (max-width:760px){.grid2,.grid3,.pv-cols{grid-template-columns:1fr}.menu a{padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="logo"><span class="n">7º</span> Caderno de Matemática</div>
+    <nav class="menu">
+      <a href="#fracoes">Frações</a>
+      <a href="#seq">Sequências</a>
+      <a href="#prop">Proporcionalidade</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Matemática · 7º ano</span>
+    <h1>Frações, Sequências e Proporcionalidade</h1>
+    <p class="lead">Uma aula completa para revisar frações, descobrir a regra por trás das sequências e dominar as grandezas proporcionais — com muitos exemplos, macetes e ferramentas para experimentar.</p>
+    <div class="prof"><span class="av">JL</span> Prof. Jardel A. Leite</div>
+    <div class="chips">
+      <span class="chip"><b>1.</b> Frações e operações</span>
+      <span class="chip"><b>2.</b> Sequências e expressões</span>
+      <span class="chip"><b>3.</b> Grandezas proporcionais</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. FRAÇÕES ============ -->
+<section class="bloco" id="fracoes">
+  <div class="wrap">
+    <div class="cab reveal"><span class="num">1</span><h2 class="ttl">Revisão de Frações e Operações</h2></div>
+
+    <div class="card reveal">
+      <p>Uma <strong>fração</strong> representa uma ou mais partes de um todo dividido em partes iguais. O número de cima é o <strong>numerador</strong> (quantas partes pegamos) e o de baixo é o <strong>denominador</strong> (em quantas partes o todo foi dividido).</p>
+      <div class="big-op">
+        <span class="frac"><span class="n">3</span><span class="d">4</span></span>
+        <span style="font-size:.95rem;color:var(--tinta-suave);font-family:'Nunito'">&nbsp;→ 3 partes de um todo dividido em 4</span>
+      </div>
+      <div class="nota"><b>Frações equivalentes</b> representam a mesma quantidade. Para obtê-las, multiplique (ou divida) o numerador e o denominador pelo <b>mesmo número</b>: 1/2 = 2/4 = 3/6 = 50/100.</div>
+    </div>
+
+    <div class="card reveal">
+      <div class="mini"><span class="tag">Como operar</span> As quatro operações</div>
+      <div class="grid2">
+        <div class="ex"><div class="tt">➕➖ Somar e subtrair</div>
+          <p><strong>Mesmo denominador:</strong> conserve o denominador e some/subtraia os numeradores.</p>
+          <p><strong>Denominadores diferentes:</strong> tire o m.m.c. (ou use a borboleta) para deixar o mesmo denominador.</p>
+        </div>
+        <div class="ex"><div class="tt">✖️ Multiplicar</div>
+          <p>Multiplique <strong>reto</strong>: numerador com numerador e denominador com denominador.</p>
+          <div class="big-op"><span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">5</span><span class="d">7</span></span> = <span class="frac"><span class="n">10</span><span class="d">21</span></span></div>
+        </div>
+        <div class="ex"><div class="tt">➗ Dividir</div>
+          <p><strong>Repete, inverte e multiplica:</strong> conserve a 1ª fração, inverta a 2ª (de cabeça para baixo) e multiplique.</p>
+          <div class="big-op"><span class="frac"><span class="n">5</span><span class="d">6</span></span> ÷ <span class="frac"><span class="n">2</span><span class="d">3</span></span> = <span class="frac"><span class="n">5</span><span class="d">6</span></span> × <span class="frac"><span class="n">3</span><span class="d">2</span></span></div>
+        </div>
+        <div class="ex"><div class="tt">🔻 Simplificar</div>
+          <p>Divida numerador e denominador pelo <strong>mesmo número</strong> até não dar mais. O atalho é dividir pelo <strong>M.D.C.</strong> dos dois.</p>
+          <div class="big-op"><span class="frac"><span class="n">10</span><span class="d">15</span></span> = <span class="frac"><span class="n">2</span><span class="d">3</span></span> <span style="font-size:.9rem;color:var(--tinta-suave);font-family:'Nunito'">(÷ 5)</span></div>
+        </div>
+      </div>
+      <div class="macete"><span class="lbl">★ Macete da borboleta</span>
+        <p>Para <strong>somar ou subtrair</strong> frações de denominadores diferentes: multiplique em <strong>X</strong> (cruzado) para os numeradores e multiplique os denominadores embaixo.</p>
+        <div class="big-op"><span class="frac"><span class="n">a</span><span class="d">b</span></span> + <span class="frac"><span class="n">c</span><span class="d">d</span></span> = <span class="frac"><span class="n">a·d + c·b</span><span class="d">b·d</span></span></div>
+        <p style="text-align:center;font-size:.9rem;color:var(--tinta-suave);font-family:'Nunito'">(depois é só simplificar!)</p>
+      </div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🧮 Calculadora de frações (com passo a passo)</h4>
+      <p class="sub">Escolha as duas frações e a operação. Veja a conta explicada e o resultado já simplificado.</p>
+      <div class="campo" style="justify-content:center">
+        <span class="frac"><span class="n"><input type="number" id="fc-n1" value="2" style="width:64px"></span><span class="d"><input type="number" id="fc-d1" value="3" style="width:64px"></span></span>
+        <select id="fc-op"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>
+        <span class="frac"><span class="n"><input type="number" id="fc-n2" value="1" style="width:64px"></span><span class="d"><input type="number" id="fc-d2" value="4" style="width:64px"></span></span>
+        <button class="btn" id="fc-btn">Calcular</button>
+      </div>
+      <div class="saida" id="fc-out"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="tool reveal">
+        <h4>🔻 Simplificador</h4>
+        <p class="sub">Reduz a fração à forma mais simples.</p>
+        <div class="campo">
+          <span class="frac"><span class="n"><input type="number" id="si-n" value="18" style="width:64px"></span><span class="d"><input type="number" id="si-d" value="24" style="width:64px"></span></span>
+          <button class="btn" id="si-btn">Simplificar</button>
+        </div>
+        <div class="saida" id="si-out"></div>
+      </div>
+      <div class="tool reveal">
+        <h4>🟰 Frações equivalentes</h4>
+        <p class="sub">Gera frações que valem o mesmo.</p>
+        <div class="campo">
+          <span class="frac"><span class="n"><input type="number" id="eq-n" value="1" style="width:64px"></span><span class="d"><input type="number" id="eq-d" value="3" style="width:64px"></span></span>
+          <button class="btn" id="eq-btn">Gerar</button>
+        </div>
+        <div class="saida" id="eq-out"></div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="mini"><span class="tag">Treine</span> Exemplos resolvidos</div>
+      <div class="ex"><div class="tt">✎ 2/3 + 1/4</div>
+        <div class="passo">m.m.c.(3, 4) = 12</div>
+        <div class="passo">2/3 = 8/12 e 1/4 = 3/12</div>
+        <div class="passo">8/12 + 3/12 = 11/12</div>
+        <span class="res">11/12</span>
+      </div>
+      <div class="ex"><div class="tt">✎ 5/6 ÷ 2/3</div>
+        <div class="passo">Repete a 1ª, inverte a 2ª: 5/6 × 3/2</div>
+        <div class="passo">Multiplica reto: 15/12</div>
+        <div class="passo">Simplifica (÷3): 5/4</div>
+        <span class="res">5/4 (ou 1,25)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. SEQUÊNCIAS ============ -->
+<section class="bloco" id="seq">
+  <div class="wrap">
+    <div class="cab reveal"><span class="num">2</span><h2 class="ttl">Sequências e Expressões Equivalentes</h2></div>
+
+    <div class="card reveal">
+      <p>Uma <strong>sequência numérica</strong> é uma lista de números em ordem que segue uma <strong>regra (regularidade)</strong>. Cada número é um <strong>termo</strong> e ocupa uma <strong>posição</strong> (1º, 2º, 3º...).</p>
+      <div class="big-op" style="font-size:1.15rem">3, &nbsp; 5, &nbsp; 7, &nbsp; 9, &nbsp; 11, &nbsp; ...</div>
+      <p style="text-align:center;color:var(--tinta-suave);font-family:'Nunito'">De um termo para o outro, sempre somamos <strong>2</strong>. Essa é a regularidade!</p>
+      <div class="macete"><span class="lbl">★ Macete do termo geral</span>
+        <p>Quando a sequência <strong>soma sempre o mesmo valor</strong> (chamamos de razão <strong>d</strong>), dá para escrever uma fórmula que gera qualquer termo pela sua posição <strong>n</strong>:</p>
+        <div class="formula">a<sub>n</sub> = d · n + (a<sub>1</sub> − d)<small>d = quanto soma a cada passo &nbsp;·&nbsp; a₁ = primeiro termo</small></div>
+        <p>Ex.: 3, 5, 7, 9... → d = 2 e a₁ = 3, então <strong>aₙ = 2n + 1</strong>. Confira: n=1 → 3, n=2 → 5, n=10 → 21.</p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <p><strong>Expressões algébricas equivalentes</strong> são expressões diferentes que dão <strong>sempre o mesmo resultado</strong>, para qualquer valor colocado no lugar da letra. Elas são só "jeitos diferentes de escrever a mesma coisa".</p>
+      <ul class="lista">
+        <li><strong>n + n + n</strong> é equivalente a <strong>3n</strong></li>
+        <li><strong>2(n + 3)</strong> é equivalente a <strong>2n + 6</strong> (propriedade distributiva)</li>
+        <li>Já <strong>2n + 1</strong> <em>não</em> é equivalente a <strong>2(n + 1)</strong> = 2n + 2</li>
+      </ul>
+      <div class="nota"><b>Como testar?</b> Substitua a letra por alguns valores (0, 1, 2, 3...) nas duas expressões. Se derem o mesmo resultado <b>sempre</b>, são equivalentes.</div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>⚙️ Máquina de sequências</h4>
+      <p class="sub">Informe o 1º termo e quanto soma a cada passo. A máquina mostra os termos e a lei de formação.</p>
+      <div class="campo">
+        <label>1º termo (a₁):</label><input type="number" id="sq-a1" value="4">
+        <label>soma a cada passo (d):</label><input type="number" id="sq-d" value="3">
+        <button class="btn" id="sq-btn">Gerar</button>
+      </div>
+      <div class="saida" id="sq-out"></div>
+      <div class="campo" style="margin-top:12px">
+        <label>Qual é o termo da posição</label><input type="number" id="sq-pos" value="10" min="1">
+        <button class="btn ghost" id="sq-posbtn">Calcular termo</button>
+      </div>
+      <div id="sq-posout" style="font-family:'Fredoka';color:var(--vinho);font-size:1.15rem"></div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🕵️ Detetive de padrões</h4>
+      <p class="sub">Descubra a regra e escreva o próximo número da sequência.</p>
+      <div class="big-op" id="dp-terms" style="font-size:1.4rem"></div>
+      <div class="campo" style="justify-content:center">
+        <label>Próximo termo:</label><input type="number" id="dp-guess">
+        <button class="btn" id="dp-check">Conferir</button>
+        <button class="btn ghost" id="dp-new">Nova sequência</button>
+      </div>
+      <div class="quiz" style="border:none;padding:0"><div class="fb" id="dp-fb"></div></div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🟰 Testador de expressões equivalentes</h4>
+      <p class="sub">Escolha um par, arraste o valor de n e veja os dois lados sendo calculados.</p>
+      <div class="modo-btns" id="ee-modos"></div>
+      <div class="big-op" id="ee-expr" style="font-size:1.25rem"></div>
+      <div class="slider"><label style="min-width:74px;font-weight:700;color:var(--vinho)">n =</label>
+        <input type="range" id="ee-n" min="0" max="10" value="2"><span class="val" id="ee-nv">2</span></div>
+      <div class="pv-cols">
+        <div class="pv-box"><div class="lab" id="ee-llab">Lado 1</div><div class="big" id="ee-lval">—</div></div>
+        <div class="pv-box"><div class="lab" id="ee-rlab">Lado 2</div><div class="big" id="ee-rval">—</div></div>
+      </div>
+      <div class="inv" id="ee-verdict">—</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. PROPORCIONALIDADE ============ -->
+<section class="bloco" id="prop">
+  <div class="wrap">
+    <div class="cab reveal"><span class="num">3</span><h2 class="ttl">Grandezas Direta e Inversamente Proporcionais</h2></div>
+
+    <div class="card reveal">
+      <p>Uma <strong>grandeza</strong> é tudo o que pode ser medido: tempo, preço, quantidade, velocidade, distância... Quando duas grandezas se relacionam, elas podem ser <strong>diretamente</strong> ou <strong>inversamente</strong> proporcionais.</p>
+      <div class="grid2">
+        <div class="ex"><div class="tt">📈 Diretamente proporcionais</div>
+          <p>Quando uma <strong>aumenta</strong>, a outra <strong>aumenta</strong> na mesma proporção (dobra uma, dobra a outra).</p>
+          <p>A <strong>divisão</strong> entre elas é constante.</p>
+          <p style="color:var(--tinta-suave);font-family:'Nunito'">Ex.: quantidade de pães × preço a pagar.</p>
+        </div>
+        <div class="ex"><div class="tt">📉 Inversamente proporcionais</div>
+          <p>Quando uma <strong>aumenta</strong>, a outra <strong>diminui</strong> na mesma proporção (dobra uma, a outra cai pela metade).</p>
+          <p>A <strong>multiplicação</strong> entre elas é constante.</p>
+          <p style="color:var(--tinta-suave);font-family:'Nunito'">Ex.: nº de pedreiros × tempo para levantar um muro.</p>
+        </div>
+      </div>
+      <div class="macete"><span class="lbl">★ Macete das setas</span>
+        <p><strong>Direta:</strong> setas no <strong>mesmo sentido</strong> (↑↑). Monta a proporção e multiplica cruzado normalmente.</p>
+        <p><strong>Inversa:</strong> setas em <strong>sentidos opostos</strong> (↑↓). Antes de multiplicar cruzado, <strong>inverta</strong> uma das frações.</p>
+        <p style="font-family:'Nunito'">Teste rápido: <em>"se eu dobrar uma, a outra dobra ou cai pela metade?"</em></p>
+      </div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>📐 Regra de três interativa</h4>
+      <p class="sub">Preencha os três valores conhecidos, escolha o tipo e descubra o valor de x.</p>
+      <div class="rt">
+        <div class="h">Grandeza A</div><div class="h">Grandeza B</div>
+        <div class="c"><input type="number" id="rt-a" value="3"></div><div class="c"><input type="number" id="rt-b" value="12"></div>
+        <div class="c"><input type="number" id="rt-c" value="5"></div><div class="c xbox" id="rt-x">?</div>
+      </div>
+      <div class="modo-btns">
+        <button class="btn sel" id="rt-dir" data-m="dir">Diretamente proporcional</button>
+        <button class="btn ghost" id="rt-inv" data-m="inv">Inversamente proporcional</button>
+      </div>
+      <button class="btn" id="rt-btn">Calcular x</button>
+      <div class="saida" id="rt-out"></div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🎚️ Visualizador: o que fica constante?</h4>
+      <p class="sub">Escolha o tipo e mova a quantidade. Veja a outra grandeza reagir — e o que nunca muda.</p>
+      <div class="modo-btns">
+        <button class="btn sel" id="pv-dir" data-m="dir">Direta (÷ constante)</button>
+        <button class="btn ghost" id="pv-inv" data-m="inv">Inversa (× constante)</button>
+      </div>
+      <div class="slider"><label style="min-width:90px;font-weight:700;color:var(--vinho)">Quantidade</label>
+        <input type="range" id="pv-q" min="1" max="12" value="2"><span class="val" id="pv-qv">2</span></div>
+      <div class="pv-cols">
+        <div class="pv-box"><div class="lab">Quantidade</div><div class="big" id="pv-q1">2</div><div class="pv-bar"><i id="pv-b1"></i></div></div>
+        <div class="pv-box"><div class="lab">Valor</div><div class="big" id="pv-q2">6</div><div class="pv-bar"><i id="pv-b2"></i></div></div>
+      </div>
+      <div class="inv" id="pv-inv-msg"></div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🤔 Quiz: direta ou inversa?</h4>
+      <p class="sub">Leia a situação e decida o tipo de proporção.</p>
+      <div class="quiz">
+        <div class="q" id="qz-text"></div>
+        <div class="campo">
+          <button class="btn" id="qz-d">Direta</button>
+          <button class="btn ghost" id="qz-i">Inversa</button>
+          <button class="btn ghost" id="qz-next" style="display:none">Próxima →</button>
+        </div>
+        <div class="fb" id="qz-fb"></div>
+        <div class="placar" id="qz-score"></div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="mini"><span class="tag">Treine</span> Exemplos resolvidos</div>
+      <div class="ex"><div class="tt">✎ Direta: 3 cadernos custam R$ 12. Quanto custam 5?</div>
+        <div class="passo">Mais cadernos → mais caro (mesmo sentido): direta.</div>
+        <div class="passo">3/5 = 12/x → x = (12 × 5) ÷ 3</div>
+        <span class="res">x = R$ 20,00</span>
+      </div>
+      <div class="ex"><div class="tt">✎ Inversa: 4 pedreiros levantam um muro em 6 dias. E 8 pedreiros?</div>
+        <div class="passo">Mais pedreiros → menos dias (sentidos opostos): inversa.</div>
+        <div class="passo">Produto constante: 4 × 6 = 8 × x → x = 24 ÷ 8</div>
+        <span class="res">x = 3 dias</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUMO -->
+<section class="bloco">
+  <div class="wrap">
+    <div class="card reveal" style="background:linear-gradient(160deg,#fff,var(--rosa))">
+      <div class="mini"><span class="tag">Leve para a prova</span> Os macetes em 30 segundos</div>
+      <ul class="lista">
+        <li><strong>Frações:</strong> multiplicar é reto; dividir é <strong>repete-inverte-multiplica</strong>; somar/subtrair use o <strong>m.m.c.</strong> (ou a borboleta); simplifique dividindo cima e baixo pelo mesmo número.</li>
+        <li><strong>Sequências:</strong> se soma sempre o mesmo <strong>d</strong>, a lei é <strong>aₙ = d·n + (a₁ − d)</strong>.</li>
+        <li><strong>Expressões equivalentes:</strong> valem o mesmo para qualquer n — teste substituindo valores.</li>
+        <li><strong>Proporção direta:</strong> ↑↑, divisão constante. <strong>Inversa:</strong> ↑↓, multiplicação constante (inverta antes de multiplicar cruzado).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div><b>Prof. Jardel A. Leite</b> · Matemática — 7º ano</div>
+    <div class="tags"><span>Frações</span><span>Sequências</span><span>Proporcionalidade</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function mdc(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
+  function mmc(a,b){return Math.abs(a*b)/mdc(a,b);}
+  function numfmt(n){if(Number.isInteger(n))return n.toLocaleString('pt-BR');
+    return (Math.round(n*100)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});}
+  function frac(n,d){return '<span class="frac"><span class="n">'+n+'</span><span class="d">'+d+'</span></span>';}
+  function simplifica(n,d){var s=(d<0)?-1:1;n=n*s;d=d*s;var g=mdc(n,d);return [n/g,d/g];}
+  function mostraFrac(n,d){ // fração ou inteiro
+    var r=simplifica(n,d);
+    if(r[1]===1) return '<b>'+numfmt(r[0])+'</b>';
+    return frac(r[0],r[1]);
+  }
+
+  /* ---------- 1. Calculadora de frações ---------- */
+  function calcFrac(){
+    var n1=parseInt($('fc-n1').value,10),d1=parseInt($('fc-d1').value,10);
+    var n2=parseInt($('fc-n2').value,10),d2=parseInt($('fc-d2').value,10);
+    var op=$('fc-op').value, out=$('fc-out');
+    if(!d1||!d2){out.innerHTML='<span style="color:var(--tinta-suave)">Os denominadores não podem ser 0.</span>';return;}
+    var html='', rn, rd;
+    if(op==='+'||op==='-'){
+      var m=mmc(d1,d2), f1=n1*(m/d1), f2=n2*(m/d2);
+      rd=m; rn=(op==='+')?f1+f2:f1-f2;
+      html+='<div class="passo">m.m.c. dos denominadores = '+m+'</div>';
+      html+='<div class="big-op">'+frac(f1,m)+(op==='+'?' + ':' \u2212 ')+frac(f2,m)+' = '+frac(rn,rd)+'</div>';
+    }else if(op==='*'){
+      rn=n1*n2; rd=d1*d2;
+      html+='<div class="passo">Multiplica reto (cima com cima, baixo com baixo):</div>';
+      html+='<div class="big-op">'+frac(n1,d1)+' \u00d7 '+frac(n2,d2)+' = '+frac(rn,rd)+'</div>';
+    }else{
+      if(!n2){out.innerHTML='<span style="color:var(--tinta-suave)">Não dá para dividir por uma fração com numerador 0.</span>';return;}
+      rn=n1*d2; rd=d1*n2;
+      html+='<div class="passo">Repete a 1ª, inverte a 2ª e multiplica:</div>';
+      html+='<div class="big-op">'+frac(n1,d1)+' \u00f7 '+frac(n2,d2)+' = '+frac(n1,d1)+' \u00d7 '+frac(d2,n2)+' = '+frac(rn,rd)+'</div>';
+    }
+    var r=simplifica(rn,rd);
+    if(r[0]!==rn||r[1]!==rd){ html+='<div class="passo">Simplificando:</div>'; }
+    html+='<div style="text-align:center;margin-top:6px">Resultado: <span class="res" style="font-size:1.1rem">'+
+          ((r[1]===1)?numfmt(r[0]):(r[0]+'/'+r[1]))+'</span>';
+    if(r[1]!==1){ html+=' &nbsp; <span style="color:var(--tinta-suave)">('+numfmt(r[0]/r[1])+')</span>'; }
+    html+='</div>';
+    out.innerHTML=html;
+  }
+  $('fc-btn').addEventListener('click',calcFrac);
+
+  /* ---------- 1. Simplificador ---------- */
+  function simplificar(){
+    var n=parseInt($('si-n').value,10),d=parseInt($('si-d').value,10),out=$('si-out');
+    if(!d){out.innerHTML='<span style="color:var(--tinta-suave)">Denominador não pode ser 0.</span>';return;}
+    var g=mdc(n,d), r=simplifica(n,d);
+    var html='';
+    if(g===1){ html='<div class="big-op">'+frac(n,d)+' já é irredutível ✓</div>'; }
+    else{
+      html='<div class="passo">M.D.C.('+Math.abs(n)+', '+Math.abs(d)+') = '+g+'</div>';
+      html+='<div class="passo">Divide cima e baixo por '+g+':</div>';
+      html+='<div class="big-op">'+frac(n,d)+' = '+frac(r[0],r[1])+'</div>';
+    }
+    out.innerHTML=html;
+  }
+  $('si-btn').addEventListener('click',simplificar);
+
+  /* ---------- 1. Equivalentes ---------- */
+  function equivalentes(){
+    var n=parseInt($('eq-n').value,10),d=parseInt($('eq-d').value,10),out=$('eq-out');
+    if(!d){out.innerHTML='<span style="color:var(--tinta-suave)">Denominador não pode ser 0.</span>';return;}
+    var html='<div class="big-op">';
+    for(var k=1;k<=5;k++){ html+=(k>1?' = ':'')+frac(n*k,d*k); }
+    html+='</div>';
+    var r=simplifica(n,d);
+    if(r[0]!==n||r[1]!==d){ html+='<div class="passo">Forma mais simples: '+frac(r[0],r[1])+'</div>'; }
+    // barra visual
+    if(d>0 && d<=16 && n>=0 && n<=d){
+      html+='<div class="barraf">';
+      for(var i=0;i<d;i++){ html+='<span class="u '+(i<n?'on':'off')+'"></span>'; }
+      html+='</div>';
+    }
+    out.innerHTML=html;
+  }
+  $('eq-btn').addEventListener('click',equivalentes);
+
+  /* ---------- 2. Máquina de sequências ---------- */
+  function leiTxt(d,k){
+    var p1=(d===1)?'n':(d===-1)?'-n':(d+'n');
+    var p2=(k>0)?(' + '+k):(k<0)?(' \u2212 '+Math.abs(k)):'';
+    return 'a\u2099 = '+p1+p2;
+  }
+  var seqD=3, seqK=1;
+  function gerarSeq(){
+    var a1=parseInt($('sq-a1').value,10), d=parseInt($('sq-d').value,10), out=$('sq-out');
+    if(isNaN(a1)||isNaN(d)){out.innerHTML='<span style="color:var(--tinta-suave)">Preencha os dois campos.</span>';return;}
+    seqD=d; seqK=a1-d;
+    var html='<p style="font-weight:700;color:var(--vinho)">Sequência:</p>';
+    for(var n=1;n<=8;n++){ html+='<span class="pill">'+numfmt(a1+(n-1)*d)+'</span>'; }
+    html+='<p style="margin-top:10px;font-weight:700;color:var(--vinho)">Lei de formação:</p>';
+    html+='<div class="formula" style="font-size:1.25rem">'+leiTxt(d,a1-d)+'<small>troque n pela posição para achar qualquer termo</small></div>';
+    out.innerHTML=html;
+    $('sq-posout').innerHTML='';
+  }
+  $('sq-btn').addEventListener('click',gerarSeq);
+  $('sq-posbtn').addEventListener('click',function(){
+    var pos=parseInt($('sq-pos').value,10);
+    if(isNaN(pos)||pos<1){$('sq-posout').textContent='Digite uma posição válida (1, 2, 3...).';return;}
+    var termo=seqD*pos+seqK;
+    $('sq-posout').innerHTML='Posição '+pos+' \u2192 aₙ = '+seqD+'\u00d7'+pos+(seqK>=0?' + '+seqK:' \u2212 '+Math.abs(seqK))+' = <b>'+numfmt(termo)+'</b>';
+  });
+
+  /* ---------- 2. Detetive de padrões ---------- */
+  var dpA1, dpD;
+  function novaSeq(){
+    dpA1=1+Math.floor(Math.random()*9); dpD=2+Math.floor(Math.random()*6);
+    var t=[];for(var n=0;n<4;n++)t.push(dpA1+n*dpD);
+    $('dp-terms').innerHTML=t.join(', &nbsp; ')+', &nbsp; <span style="color:var(--vermelho)">?</span>';
+    $('dp-guess').value=''; $('dp-fb').textContent=''; $('dp-fb').className='fb';
+  }
+  $('dp-check').addEventListener('click',function(){
+    var g=parseInt($('dp-guess').value,10), certo=dpA1+4*dpD, fb=$('dp-fb');
+    if(g===certo){ fb.textContent='\u2713 Isso! A regra é "somar '+dpD+'". Próximo = '+certo+'.'; fb.className='fb ok'; }
+    else{ fb.textContent='\u2717 Ainda não. Veja quanto soma de um número para o outro e tente de novo.'; fb.className='fb no'; }
+  });
+  $('dp-new').addEventListener('click',novaSeq);
+
+  /* ---------- 2. Expressões equivalentes ---------- */
+  var pares=[
+    {t:'2 \u00d7 (n + 3)  vs  2n + 6', la:'2 \u00d7 (n + 3)', ra:'2n + 6', l:function(n){return 2*(n+3);}, r:function(n){return 2*n+6;}},
+    {t:'n + n + n  vs  3n', la:'n + n + n', ra:'3n', l:function(n){return n+n+n;}, r:function(n){return 3*n;}},
+    {t:'2n + 1  vs  2 \u00d7 (n + 1)', la:'2n + 1', ra:'2 \u00d7 (n + 1)', l:function(n){return 2*n+1;}, r:function(n){return 2*(n+1);}}
+  ];
+  var parIdx=0;
+  function montarModosEE(){
+    var cont=$('ee-modos');cont.innerHTML='';
+    pares.forEach(function(p,i){
+      var b=document.createElement('button');
+      b.className='btn '+(i===parIdx?'sel':'ghost');b.textContent='Par '+(i+1);
+      b.addEventListener('click',function(){parIdx=i;montarModosEE();pintaEE();});
+      cont.appendChild(b);
+    });
+  }
+  function pintaEE(){
+    var p=pares[parIdx], n=parseInt($('ee-n').value,10);
+    $('ee-nv').textContent=n;
+    $('ee-expr').innerHTML='<span style="color:var(--vinho)">'+p.la+'</span> &nbsp; <span style="color:var(--tinta-suave)">e</span> &nbsp; <span style="color:var(--vinho)">'+p.ra+'</span>';
+    $('ee-llab').textContent=p.la; $('ee-rlab').textContent=p.ra;
+    var lv=p.l(n), rv=p.r(n);
+    $('ee-lval').textContent=numfmt(lv); $('ee-rval').textContent=numfmt(rv);
+    // verdict: testa 0..6
+    var eqv=true;for(var t=0;t<=6;t++){if(p.l(t)!==p.r(t)){eqv=false;break;}}
+    var v=$('ee-verdict');
+    if(eqv){ v.style.background='var(--verde)'; v.innerHTML='\u2713 Equivalentes! Dão o mesmo resultado para qualquer n.'; }
+    else{ v.style.background='var(--vermelho)'; v.innerHTML='\u2717 Não são equivalentes (em n='+n+': '+numfmt(lv)+' \u2260 '+numfmt(rv)+').'; }
+  }
+  $('ee-n').addEventListener('input',pintaEE);
+
+  /* ---------- 3. Regra de três ---------- */
+  var rtMode='dir';
+  function setRtMode(m){rtMode=m;
+    $('rt-dir').className='btn '+(m==='dir'?'sel':'ghost');
+    $('rt-inv').className='btn '+(m==='inv'?'sel':'ghost');
+  }
+  $('rt-dir').addEventListener('click',function(){setRtMode('dir');});
+  $('rt-inv').addEventListener('click',function(){setRtMode('inv');});
+  $('rt-btn').addEventListener('click',function(){
+    var a=parseFloat($('rt-a').value),b=parseFloat($('rt-b').value),c=parseFloat($('rt-c').value),out=$('rt-out');
+    if(isNaN(a)||isNaN(b)||isNaN(c)||a===0||c===0){out.innerHTML='<span style="color:var(--tinta-suave)">Preencha A, B e C com números (A e C diferentes de 0).</span>';return;}
+    var x, html='';
+    if(rtMode==='dir'){
+      x=(b*c)/a;
+      html+='<div class="passo">Direta → setas no mesmo sentido, multiplica cruzado:</div>';
+      html+='<div class="big-op">'+frac(a,c)+' = '+frac(b,'x')+' \u2192 x = ('+numfmt(b)+' \u00d7 '+numfmt(c)+') \u00f7 '+numfmt(a)+'</div>';
+    }else{
+      x=(a*b)/c;
+      html+='<div class="passo">Inversa → produto constante (a \u00d7 b = c \u00d7 x):</div>';
+      html+='<div class="big-op">'+numfmt(a)+' \u00d7 '+numfmt(b)+' = '+numfmt(c)+' \u00d7 x \u2192 x = ('+numfmt(a)+' \u00d7 '+numfmt(b)+') \u00f7 '+numfmt(c)+'</div>';
+    }
+    $('rt-x').textContent=numfmt(x);
+    html+='<div style="text-align:center"><span class="res" style="font-size:1.1rem">x = '+numfmt(x)+'</span></div>';
+    out.innerHTML=html;
+  });
+
+  /* ---------- 3. Visualizador proporção ---------- */
+  var pvMode='dir', PV_KDIR=3, PV_KINV=24;
+  function setPvMode(m){pvMode=m;
+    $('pv-dir').className='btn '+(m==='dir'?'sel':'ghost');
+    $('pv-inv').className='btn '+(m==='inv'?'sel':'ghost');
+    pintaPV();
+  }
+  function pintaPV(){
+    var q=parseInt($('pv-q').value,10); $('pv-qv').textContent=q;
+    var val, msg;
+    if(pvMode==='dir'){ val=PV_KDIR*q; msg='Divisão constante: valor \u00f7 quantidade = '+PV_KDIR; }
+    else{ val=PV_KINV/q; msg='Multiplicação constante: quantidade \u00d7 valor = '+PV_KINV; }
+    $('pv-q1').textContent=numfmt(q); $('pv-q2').textContent=numfmt(val);
+    $('pv-b1').style.width=(q/12*100)+'%';
+    var maxVal=(pvMode==='dir')?PV_KDIR*12:PV_KINV;
+    $('pv-b2').style.width=Math.min(100,(val/maxVal*100))+'%';
+    $('pv-inv-msg').textContent=msg;
+  }
+  $('pv-dir').addEventListener('click',function(){setPvMode('dir');});
+  $('pv-inv').addEventListener('click',function(){setPvMode('inv');});
+  $('pv-q').addEventListener('input',pintaPV);
+
+  /* ---------- 3. Quiz proporção ---------- */
+  var perguntas=[
+    {t:'Quanto mais litros de gasolina você coloca, maior o preço total a pagar.', r:'dir'},
+    {t:'Quanto maior a velocidade de um carro, menor o tempo para chegar ao destino.', r:'inv'},
+    {t:'Quanto mais pedreiros trabalham, menos tempo leva para levantar o muro.', r:'inv'},
+    {t:'Quanto mais horas você trabalha, maior o salário no fim do mês.', r:'dir'},
+    {t:'Quanto mais torneiras abertas, menos tempo para encher a piscina.', r:'inv'},
+    {t:'Quanto mais canetas iguais você compra, maior o preço total.', r:'dir'}
+  ];
+  var qi=0, acertos=0, respondida=false;
+  function mostraPergunta(){
+    respondida=false;
+    $('qz-text').textContent=perguntas[qi].t;
+    $('qz-fb').textContent=''; $('qz-fb').className='fb';
+    $('qz-next').style.display='none';
+    $('qz-score').textContent='Acertos: '+acertos+' de '+perguntas.length;
+  }
+  function responder(escolha){
+    if(respondida)return; respondida=true;
+    var certo=perguntas[qi].r, fb=$('qz-fb');
+    if(escolha===certo){ acertos++; fb.textContent='\u2713 Correto! É '+(certo==='dir'?'diretamente':'inversamente')+' proporcional.'; fb.className='fb ok'; }
+    else{ fb.textContent='\u2717 Na verdade é '+(certo==='dir'?'diretamente':'inversamente')+' proporcional. Pense: se uma dobra, a outra dobra ou cai pela metade?'; fb.className='fb no'; }
+    $('qz-score').textContent='Acertos: '+acertos+' de '+perguntas.length;
+    if(qi<perguntas.length-1){ $('qz-next').style.display='inline-block'; }
+    else{ fb.textContent+=' \u2014 Fim do quiz!'; }
+  }
+  $('qz-d').addEventListener('click',function(){responder('dir');});
+  $('qz-i').addEventListener('click',function(){responder('inv');});
+  $('qz-next').addEventListener('click',function(){if(qi<perguntas.length-1){qi++;mostraPergunta();}});
+
+  /* ---------- reveal + nav ---------- */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var links={};document.querySelectorAll('.menu a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var navio=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){
+      Object.keys(links).forEach(function(k){links[k].classList.remove('on');});
+      if(links[e.target.id])links[e.target.id].classList.add('on');
+    }});
+  },{rootMargin:'-45% 0px -50% 0px'});
+  ['fracoes','seq','prop'].forEach(function(id){var s=$(id);if(s)navio.observe(s);});
+
+  /* init */
+  calcFrac();simplificar();equivalentes();gerarSeq();novaSeq();
+  montarModosEE();pintaEE();setRtMode('dir');setPvMode('dir');mostraPergunta();
+})();
+</script>
+</body>
+</html>

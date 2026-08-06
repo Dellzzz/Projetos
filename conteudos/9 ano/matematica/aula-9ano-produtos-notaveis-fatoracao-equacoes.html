@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática 9º ano · Produtos Notáveis, Fatoração e Equações do 2º grau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#7d0d12; --vermelho:#d11f27; --vermelho-vivo:#ef3b3b; --rosa:#ffe6e6; --rosa-forte:#ffd0d0;
+  --papel:#fff7f6; --branco:#fff; --tinta:#2c2120; --tinta-suave:#8a6f6d; --linha:#f0d3d3;
+  --grade:rgba(209,31,39,.06); --verde:#1f9d55;
+  --sombra:0 10px 30px rgba(125,13,18,.10); --sombra-sm:0 4px 14px rgba(125,13,18,.08);
+  --r:18px; --r-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.65;
+  background-image:linear-gradient(var(--grade) 1px,transparent 1px),linear-gradient(90deg,var(--grade) 1px,transparent 1px);background-size:26px 26px;}
+h1,h2,h3,.disp{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.topo{position:sticky;top:0;z-index:50;background:rgba(255,247,246,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:700;color:var(--vinho);font-size:1.15rem}
+.logo .n{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--vermelho);color:#fff;box-shadow:var(--sombra-sm)}
+.menu{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.menu a{font-size:.9rem;font-weight:700;color:var(--tinta-suave);text-decoration:none;padding:8px 12px;border-radius:10px;transition:.2s}
+.menu a:hover,.menu a.on{color:var(--vinho);background:var(--rosa)}
+.hero{padding:56px 0 26px}
+.eyebrow{display:inline-block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--vermelho);background:var(--rosa);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);color:var(--vinho);margin:18px 0 10px}
+.hero p.lead{font-size:1.12rem;color:var(--tinta-suave);max-width:62ch;font-weight:600}
+.prof{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:#fff;border:1px solid var(--linha);padding:8px 15px 8px 8px;border-radius:999px;box-shadow:var(--sombra-sm);font-weight:800;color:var(--vinho)}
+.prof .av{width:32px;height:32px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-size:.9rem}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.92rem;color:var(--tinta);box-shadow:var(--sombra-sm)}
+.chip b{color:var(--vermelho)}
+.bloco{padding:34px 0 12px}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.num{flex:none;width:46px;height:46px;border-radius:13px;background:linear-gradient(150deg,var(--vermelho),var(--vinho));color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:1.3rem;box-shadow:var(--sombra-sm)}
+.ttl{font-size:clamp(1.35rem,3.3vw,1.85rem);color:var(--vinho)}
+.card{background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:22px;box-shadow:var(--sombra);margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{font-size:1.12rem;color:var(--vinho);display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.tag{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--vermelho);padding:3px 9px;border-radius:999px}
+p{margin:.5em 0}strong{color:var(--vinho)}
+.formula{background:linear-gradient(150deg,var(--vinho),#5c090d);color:#fff;border-radius:var(--r-sm);padding:14px 18px;font-family:'Fredoka';font-size:1.2rem;text-align:center;margin:12px 0;letter-spacing:.02em}
+.formula small{display:block;font-family:'Nunito';font-weight:600;opacity:.85;font-size:.8rem;margin-top:4px;letter-spacing:0}
+.nota{background:var(--rosa);border-left:5px solid var(--vermelho);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:13px 16px;margin:14px 0}
+.nota b,.nota strong{color:var(--vinho)}
+.alerta{background:#fff4e6;border-left:5px solid #e08b00;border-radius:0 var(--r-sm) var(--r-sm) 0;padding:13px 16px;margin:14px 0}
+.alerta b{color:#b56b00}
+.macete{background:linear-gradient(150deg,#fff,var(--rosa));border:2px dashed var(--vermelho);border-radius:var(--r-sm);padding:15px 18px;margin:15px 0;position:relative}
+.macete .lbl{position:absolute;top:-12px;left:16px;background:var(--vermelho);color:#fff;font-family:'Fredoka';font-size:.82rem;padding:2px 12px;border-radius:999px;box-shadow:var(--sombra-sm)}
+.macete p{margin:.35em 0}
+ul.lista{list-style:none;margin:8px 0}
+ul.lista li{padding:5px 0 5px 26px;position:relative}
+ul.lista li::before{content:"\2192";position:absolute;left:0;color:var(--vermelho);font-weight:800}
+.ex{background:#fffdfd;border:1px solid var(--linha);border-radius:var(--r-sm);padding:14px 16px;margin:12px 0}
+.ex .tt{font-weight:800;color:var(--vinho);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.passo{padding:3px 0 3px 22px;position:relative;color:var(--tinta)}
+.passo::before{content:"\270e";position:absolute;left:0;color:var(--vermelho)}
+.res{margin-top:8px;background:var(--vinho);color:#fff;border-radius:8px;padding:8px 12px;font-weight:800;display:inline-block}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.96rem}
+.tbl th,.tbl td{border:1px solid var(--linha);padding:9px 11px;text-align:left}
+.tbl th{background:var(--vinho);color:#fff;font-family:'Fredoka';font-weight:600}
+.tbl tr:nth-child(even) td{background:#fff5f5}
+.tbl .k{font-family:'Fredoka';color:var(--vermelho);text-align:center}
+.tool{background:linear-gradient(160deg,#fff,#fff9f9);border:1px solid var(--rosa-forte);border-radius:var(--r);padding:20px;box-shadow:var(--sombra);margin:16px 0}
+.tool h4{font-family:'Fredoka';color:var(--vinho);font-size:1.1rem;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tool .sub{color:var(--tinta-suave);font-size:.9rem;font-weight:600;margin-bottom:14px}
+.campo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.campo label{font-weight:700;color:var(--vinho)}
+input[type=number]{font-family:'Fredoka';font-size:1.05rem;width:84px;padding:9px 12px;border:2px solid var(--linha);border-radius:10px;background:#fff;color:var(--tinta);text-align:center}
+input[type=number]:focus{outline:none;border-color:var(--vermelho)}
+select{font-family:'Fredoka';font-size:1rem;padding:9px 10px;border:2px solid var(--linha);border-radius:10px;background:#fff;color:var(--vinho);cursor:pointer}
+.btn{font-family:'Fredoka';font-size:.98rem;font-weight:600;background:var(--vermelho);color:#fff;border:none;padding:10px 18px;border-radius:11px;cursor:pointer;box-shadow:var(--sombra-sm);transition:.15s}
+.btn:hover{background:var(--vermelho-vivo);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:var(--vinho);border:2px solid var(--linha)}
+.btn.ghost:hover{border-color:var(--vermelho);background:var(--rosa)}
+.btn.sel{background:var(--vinho)}
+.saida{margin-top:14px;background:#fff;border:1px dashed var(--rosa-forte);border-radius:var(--r-sm);padding:14px 16px;min-height:20px}
+.eqx{font-family:'Fredoka';font-size:1.35rem;color:var(--vinho);text-align:center;margin:8px 0;line-height:1.5}
+.pill{display:inline-flex;align-items:center;justify-content:center;font-family:'Fredoka';font-weight:600;background:var(--rosa);color:var(--vinho);border:1px solid var(--rosa-forte);border-radius:9px;padding:6px 11px;margin:4px 4px 0 0;font-size:1rem}
+.slider{display:flex;align-items:center;gap:12px;margin:8px 0}
+.slider input[type=range]{flex:1;accent-color:var(--vermelho);height:6px}
+.slider .val{font-family:'Fredoka';color:#fff;background:var(--vermelho);min-width:38px;text-align:center;border-radius:8px;padding:3px 8px}
+.modo-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.quiz{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:16px}
+.quiz .q{font-weight:800;color:var(--tinta);font-size:1.05rem;margin-bottom:12px}
+.quiz .fb{margin-top:12px;font-weight:800;min-height:22px}
+.quiz .fb.ok{color:var(--verde)}.quiz .fb.no{color:var(--vermelho)}
+.placar{font-weight:800;color:var(--vinho);margin-top:8px}
+.area-wrap{text-align:center}
+.rodape{margin-top:40px;background:var(--vinho);color:#fff}
+.rodape .wrap{padding:30px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.rodape b{font-family:'Fredoka'}
+.rodape .tags{display:flex;gap:8px;flex-wrap:wrap}
+.rodape .tags span{background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s cubic-bezier(.2,.7,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.menu a{padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="logo"><span class="n">9º</span> Caderno de Matemática</div>
+    <nav class="menu">
+      <a href="#produtos">Produtos Notáveis</a>
+      <a href="#fatoracao">Fatoração</a>
+      <a href="#equacoes">Equações do 2º grau</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Matemática · 9º ano</span>
+    <h1>Produtos Notáveis, Fatoração e Equações do 2º grau</h1>
+    <p class="lead">Aprenda os atalhos dos produtos notáveis, o caminho de volta com a fatoração e como resolver equações do 2º grau <strong>sem Bhaskara</strong> — usando fatoração e o princípio do produto nulo.</p>
+    <div class="prof"><span class="av">JL</span> Prof. Jardel A. Leite</div>
+    <div class="chips">
+      <span class="chip"><b>1.</b> Produtos notáveis</span>
+      <span class="chip"><b>2.</b> Fatoração</span>
+      <span class="chip"><b>3.</b> Equações por fatoração</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. PRODUTOS NOTÁVEIS ============ -->
+<section class="bloco" id="produtos">
+  <div class="wrap">
+    <div class="cab reveal"><span class="num">1</span><h2 class="ttl">Produtos Notáveis</h2></div>
+
+    <div class="card reveal">
+      <p>Produtos notáveis são multiplicações de expressões algébricas que aparecem <strong>com tanta frequência</strong> que vale a pena decorar o resultado. São atalhos que economizam tempo!</p>
+      <div class="grid3">
+        <div class="ex"><div class="tt">Quadrado da soma</div>
+          <div class="formula" style="font-size:1.05rem">(a + b)² = a² + 2ab + b²</div>
+          <p style="font-size:.92rem">"Quadrado do 1º, mais duas vezes o 1º pelo 2º, mais o quadrado do 2º."</p></div>
+        <div class="ex"><div class="tt">Quadrado da diferença</div>
+          <div class="formula" style="font-size:1.05rem">(a − b)² = a² − 2ab + b²</div>
+          <p style="font-size:.92rem">Igualzinho, só que o termo do meio fica <strong>negativo</strong>.</p></div>
+        <div class="ex"><div class="tt">Soma × diferença</div>
+          <div class="formula" style="font-size:1.05rem">(a + b)(a − b) = a² − b²</div>
+          <p style="font-size:.92rem">Os termos do meio se cancelam e sobra a "diferença de quadrados".</p></div>
+      </div>
+      <div class="alerta"><b>⚠️ Erro clássico:</b> (a + b)² <strong>não</strong> é a² + b²! Nunca esqueça o termo do meio <b>2ab</b>. Ex.: (x + 3)² = x² + 6x + 9, e não x² + 9.</div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🟥 Modelo de área do (a + b)²</h4>
+      <p class="sub">Veja por que aparece o "2ab": o quadrado de lado (a+b) se divide em 4 pedaços.</p>
+      <div class="slider"><label style="min-width:26px;font-weight:700;color:var(--vinho)">a</label>
+        <input type="range" id="ar-a" min="1" max="7" value="3"><span class="val" id="ar-av">3</span></div>
+      <div class="slider"><label style="min-width:26px;font-weight:700;color:var(--vinho)">b</label>
+        <input type="range" id="ar-b" min="1" max="7" value="2"><span class="val" id="ar-bv">2</span></div>
+      <div class="area-wrap" id="ar-svg"></div>
+      <div class="eqx" id="ar-eq"></div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🧮 Expansor de produtos notáveis</h4>
+      <p class="sub">Monte o binômio (a·x + b) e veja o desenvolvimento passo a passo.</p>
+      <div class="campo" style="justify-content:center">
+        <span class="eqx" style="margin:0">( </span>
+        <input type="number" id="pn-a" value="1"><span class="eqx" style="margin:0">x</span>
+        <select id="pn-op"><option value="+">+</option><option value="-">−</option></select>
+        <input type="number" id="pn-b" value="3">
+        <span class="eqx" style="margin:0"> )</span>
+        <select id="pn-tipo"><option value="quad">ao quadrado</option><option value="prod">× (o conjugado)</option></select>
+        <button class="btn" id="pn-btn">Desenvolver</button>
+      </div>
+      <div class="saida" id="pn-out"></div>
+    </div>
+
+    <div class="card reveal">
+      <div class="mini"><span class="tag">Treine</span> Exemplos resolvidos</div>
+      <div class="grid2">
+        <div class="ex"><div class="tt">✎ (x + 4)²</div>
+          <div class="passo">x² + 2·x·4 + 4²</div><span class="res">x² + 8x + 16</span></div>
+        <div class="ex"><div class="tt">✎ (x − 5)²</div>
+          <div class="passo">x² − 2·x·5 + 5²</div><span class="res">x² − 10x + 25</span></div>
+        <div class="ex"><div class="tt">✎ (x + 7)(x − 7)</div>
+          <div class="passo">x² − 7²</div><span class="res">x² − 49</span></div>
+        <div class="ex"><div class="tt">✎ (2x + 3)²</div>
+          <div class="passo">(2x)² + 2·2x·3 + 3²</div><span class="res">4x² + 12x + 9</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. FATORAÇÃO ============ -->
+<section class="bloco" id="fatoracao">
+  <div class="wrap">
+    <div class="cab reveal"><span class="num">2</span><h2 class="ttl">Fatoração</h2></div>
+
+    <div class="card reveal">
+      <p><strong>Fatorar</strong> é o caminho de volta: transformar uma soma em uma <strong>multiplicação</strong> de fatores. É essencial para simplificar expressões e resolver equações. Conheça os principais casos:</p>
+      <table class="tbl">
+        <tr><th>Caso</th><th>Como reconhecer</th><th>Forma fatorada</th></tr>
+        <tr><td class="k">Fator comum</td><td>Todos os termos têm algo em comum.</td><td>ax + ay = <strong>a(x + y)</strong></td></tr>
+        <tr><td class="k">Agrupamento</td><td>4 termos que dá para juntar em pares.</td><td>ax+ay+bx+by = <strong>(x+y)(a+b)</strong></td></tr>
+        <tr><td class="k">Diferença de quadrados</td><td>a² − b² (um quadrado menos outro).</td><td>a² − b² = <strong>(a + b)(a − b)</strong></td></tr>
+        <tr><td class="k">Trinômio quadrado perfeito</td><td>a² ± 2ab + b² (vem de um quadrado).</td><td>= <strong>(a ± b)²</strong></td></tr>
+        <tr><td class="k">Trinômio do 2º grau</td><td>x² + Sx + P (soma e produto).</td><td>= <strong>(x + m)(x + n)</strong></td></tr>
+      </table>
+      <div class="macete"><span class="lbl">★ Macetes de fatoração</span>
+        <p><strong>1º sempre:</strong> procure o <strong>fator comum</strong> antes de qualquer coisa.</p>
+        <p><strong>Diferença de quadrados:</strong> (raiz do 1º + raiz do 2º)(raiz do 1º − raiz do 2º).</p>
+        <p><strong>Soma e produto:</strong> ache dois números que <strong>somem S</strong> e <strong>multipliquem P</strong>.</p>
+      </div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🔑 Fatorador por soma e produto</h4>
+      <p class="sub">Digite os coeficientes de x² + Sx + P e encontre a forma fatorada.</p>
+      <div class="campo" style="justify-content:center">
+        <span class="eqx" style="margin:0">x² +</span>
+        <input type="number" id="sp-s" value="7"><span class="eqx" style="margin:0">x +</span>
+        <input type="number" id="sp-p" value="12">
+        <button class="btn" id="sp-btn">Fatorar</button>
+      </div>
+      <div class="saida" id="sp-out"></div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🕵️ Qual é o caso de fatoração?</h4>
+      <p class="sub">Leia a expressão e escolha a técnica certa para fatorá-la.</p>
+      <div class="quiz">
+        <div class="q eqx" id="fq-exp" style="text-align:left;font-size:1.3rem"></div>
+        <div class="modo-btns" id="fq-opts"></div>
+        <div class="fb" id="fq-fb"></div>
+        <div class="campo"><button class="btn ghost" id="fq-next" style="display:none">Próxima →</button></div>
+        <div class="placar" id="fq-score"></div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="mini"><span class="tag">Treine</span> Exemplos resolvidos</div>
+      <div class="grid2">
+        <div class="ex"><div class="tt">✎ Fator comum: 6x² + 9x</div>
+          <div class="passo">Fator comum: 3x</div><span class="res">3x(2x + 3)</span></div>
+        <div class="ex"><div class="tt">✎ Diferença de quadrados: x² − 16</div>
+          <div class="passo">Raízes: x e 4</div><span class="res">(x + 4)(x − 4)</span></div>
+        <div class="ex"><div class="tt">✎ Trinômio quadrado perfeito: x² + 6x + 9</div>
+          <div class="passo">Extremos: x² e 3²; meio: 2·x·3 = 6x ✓</div><span class="res">(x + 3)²</span></div>
+        <div class="ex"><div class="tt">✎ Soma e produto: x² + 7x + 12</div>
+          <div class="passo">3 + 4 = 7 e 3 × 4 = 12</div><span class="res">(x + 3)(x + 4)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. EQUAÇÕES DO 2º GRAU POR FATORAÇÃO ============ -->
+<section class="bloco" id="equacoes">
+  <div class="wrap">
+    <div class="cab reveal"><span class="num">3</span><h2 class="ttl">Equações do 2º grau por Fatoração</h2></div>
+
+    <div class="card reveal">
+      <p>Muitas equações do 2º grau podem ser resolvidas <strong>sem Bhaskara</strong>! O segredo é <strong>fatorar</strong> e usar o <strong>princípio do produto nulo</strong>:</p>
+      <div class="formula">Se A · B = 0, então A = 0 <span style="opacity:.8">ou</span> B = 0<small>um produto só dá zero quando pelo menos um dos fatores é zero</small></div>
+      <p>Ou seja: depois de fatorar, é só <strong>igualar cada fator a zero</strong> e achar as raízes. Veja os caminhos:</p>
+      <div class="grid2">
+        <div class="ex"><div class="tt">Sem o termo c (fator comum)</div>
+          <div class="passo">x² − 5x = 0</div>
+          <div class="passo">x(x − 5) = 0</div>
+          <span class="res">x = 0 ou x = 5</span></div>
+        <div class="ex"><div class="tt">Sem o termo b (diferença de quadrados)</div>
+          <div class="passo">x² − 9 = 0</div>
+          <div class="passo">(x + 3)(x − 3) = 0</div>
+          <span class="res">x = −3 ou x = 3</span></div>
+        <div class="ex"><div class="tt">Trinômio quadrado perfeito</div>
+          <div class="passo">x² − 6x + 9 = 0</div>
+          <div class="passo">(x − 3)² = 0</div>
+          <span class="res">x = 3 (raiz dupla)</span></div>
+        <div class="ex"><div class="tt">Soma e produto</div>
+          <div class="passo">x² + 5x + 6 = 0</div>
+          <div class="passo">(x + 2)(x + 3) = 0</div>
+          <span class="res">x = −2 ou x = −3</span></div>
+      </div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🧠 Resolvedor por fatoração</h4>
+      <p class="sub">Digite os coeficientes de x² + bx + c = 0. Ele escolhe a fatoração certa e mostra as raízes.</p>
+      <div class="campo" style="justify-content:center">
+        <span class="eqx" style="margin:0">x² +</span>
+        <input type="number" id="rf-b" value="5"><span class="eqx" style="margin:0">x +</span>
+        <input type="number" id="rf-c" value="6"><span class="eqx" style="margin:0">= 0</span>
+        <button class="btn" id="rf-btn">Resolver fatorando</button>
+      </div>
+      <div class="saida" id="rf-out"></div>
+    </div>
+
+    <div class="tool reveal">
+      <h4>🏭 Fábrica de equações</h4>
+      <p class="sub">Escolha as duas raízes e veja a equação nascer de trás para frente (raízes → fatores → equação).</p>
+      <div class="slider"><label style="min-width:44px;font-weight:700;color:var(--vinho)">raiz 1</label>
+        <input type="range" id="fe-r1" min="-6" max="6" value="2"><span class="val" id="fe-r1v">2</span></div>
+      <div class="slider"><label style="min-width:44px;font-weight:700;color:var(--vinho)">raiz 2</label>
+        <input type="range" id="fe-r2" min="-6" max="6" value="-3"><span class="val" id="fe-r2v">-3</span></div>
+      <div class="saida" id="fe-out"></div>
+    </div>
+
+    <div class="nota reveal"><b>E quando não fatora fácil?</b> Se você não achar dois números inteiros para a soma e produto, a equação ainda tem solução — é a hora de usar a <b>fórmula de Bhaskara</b>. Fatoração é o atalho; Bhaskara é a ferramenta que sempre funciona.</div>
+  </div>
+</section>
+
+<!-- RESUMO -->
+<section class="bloco">
+  <div class="wrap">
+    <div class="card reveal" style="background:linear-gradient(160deg,#fff,var(--rosa))">
+      <div class="mini"><span class="tag">Leve para a prova</span> Os macetes em 30 segundos</div>
+      <ul class="lista">
+        <li><strong>(a + b)² = a² + 2ab + b²</strong> — nunca esqueça o <strong>2ab</strong> do meio!</li>
+        <li><strong>(a + b)(a − b) = a² − b²</strong> (diferença de quadrados).</li>
+        <li><strong>Fatorar</strong> = virar multiplicação. Procure primeiro o <strong>fator comum</strong>.</li>
+        <li><strong>Soma e produto:</strong> dois números que somam S e multiplicam P → (x + m)(x + n).</li>
+        <li><strong>Produto nulo:</strong> A·B = 0 → A = 0 ou B = 0. Fatore e iguale cada fator a zero.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div><b>Prof. Jardel A. Leite</b> · Matemática — 9º ano</div>
+    <div class="tags"><span>Produtos Notáveis</span><span>Fatoração</span><span>Equações do 2º grau</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function isq(n){var r=Math.round(Math.sqrt(n));return (r*r===n)?r:null;}
+
+  // formata coeficiente lider "kx²" ou "kx"
+  function lider(coef,vv){
+    if(coef===1&&vv) return vv;
+    if(coef===-1&&vv) return '-'+vv;
+    return coef+vv;
+  }
+  // termo com sinal na frente: " + kx" / " - k"
+  function termo(coef,vv){
+    if(coef===0) return '';
+    var s=coef>0?' + ':' \u2212 ';
+    var a=Math.abs(coef);
+    var c=(a===1&&vv)?'':a;
+    return s+c+vv;
+  }
+
+  /* ---------- 1. Modelo de área ---------- */
+  function areaSVG(){
+    var a=parseInt($('ar-a').value,10), b=parseInt($('ar-b').value,10);
+    $('ar-av').textContent=a; $('ar-bv').textContent=b;
+    var side=210, u=side/(a+b), ap=a*u, bp=b*u, ox=30, oy=30;
+    function rect(x,y,w,h,fill,lab,col){
+      return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="#fff" stroke-width="2"/>'+
+             '<text x="'+(x+w/2)+'" y="'+(y+h/2+5)+'" text-anchor="middle" font-family="Fredoka" font-size="15" fill="'+col+'">'+lab+'</text>';
+    }
+    var svg='<svg viewBox="0 0 '+(side+ox+16)+' '+(side+oy+16)+'" width="100%" style="max-width:300px">';
+    svg+=rect(ox,oy,ap,ap,'#ef3b3b','a\u00b2','#fff');
+    svg+=rect(ox+ap,oy,bp,ap,'#ffd0d0','ab','#7d0d12');
+    svg+=rect(ox,oy+ap,ap,bp,'#ffd0d0','ab','#7d0d12');
+    svg+=rect(ox+ap,oy+ap,bp,bp,'#7d0d12','b\u00b2','#fff');
+    svg+='<text x="'+(ox+ap/2)+'" y="'+(oy-10)+'" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#7d0d12">a='+a+'</text>';
+    svg+='<text x="'+(ox+ap+bp/2)+'" y="'+(oy-10)+'" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#7d0d12">b='+b+'</text>';
+    svg+='</svg>';
+    $('ar-svg').innerHTML=svg;
+    $('ar-eq').innerHTML='(a + b)\u00b2 = a\u00b2 + 2ab + b\u00b2 &nbsp;\u2192&nbsp; ('+a+'+'+b+')\u00b2 = '+(a*a)+' + '+(2*a*b)+' + '+(b*b)+' = <b>'+((a+b)*(a+b))+'</b>';
+  }
+  $('ar-a').addEventListener('input',areaSVG);
+  $('ar-b').addEventListener('input',areaSVG);
+
+  /* ---------- 1. Expansor de produtos notáveis ---------- */
+  function expandir(){
+    var a=parseInt($('pn-a').value,10), b=parseInt($('pn-b').value,10);
+    var sinal=$('pn-op').value, tipo=$('pn-tipo').value, out=$('pn-out');
+    if(isNaN(a)||isNaN(b)||a===0){out.innerHTML='<span style="color:var(--tinta-suave)">Use um coeficiente de x diferente de 0.</span>';return;}
+    var bx=(sinal==='+')?b:-b;
+    var xterm=(a===1?'x':a+'x'), bstr=(bx>=0?'+ '+bx:'\u2212 '+Math.abs(bx));
+    var html='<div class="eqx">( '+xterm+' '+bstr+' )'+(tipo==='quad'?'\u00b2':'( '+xterm+' '+(bx>=0?'\u2212 '+bx:'+ '+Math.abs(bx))+' )')+'</div>';
+    if(tipo==='quad'){
+      var A=a*a, B=2*a*bx, C=bx*bx;
+      html+='<div class="passo">Quadrado do 1º: ('+xterm+')\u00b2 = '+lider(A,'x\u00b2')+'</div>';
+      html+='<div class="passo">2 \u00d7 1º \u00d7 2º: 2\u00b7'+xterm+'\u00b7('+bx+') = '+(B>=0?'':'\u2212 ')+Math.abs(B)+'x</div>';
+      html+='<div class="passo">Quadrado do 2º: ('+bx+')\u00b2 = '+C+'</div>';
+      html+='<div class="eqx">= '+lider(A,'x\u00b2')+termo(B,'x')+termo(C,'')+'</div>';
+    }else{
+      var A2=a*a, C2=bx*bx;
+      html+='<div class="passo">Soma \u00d7 diferença: os termos do meio se cancelam.</div>';
+      html+='<div class="passo">Fica: (1º)\u00b2 \u2212 (2º)\u00b2</div>';
+      html+='<div class="eqx">= '+lider(A2,'x\u00b2')+termo(-C2,'')+'</div>';
+    }
+    out.innerHTML=html;
+  }
+  $('pn-btn').addEventListener('click',expandir);
+
+  /* ---------- 2. Fatorador soma e produto ---------- */
+  function achaMN(S,P){
+    for(var m=-200;m<=200;m++){ var n=S-m; if(m*n===P) return [m,n]; }
+    return null;
+  }
+  function fatorBin(r){ // fator (x + r) formatado, r é o "m"
+    if(r===0) return 'x';
+    return '(x '+(r>0?'+ '+r:'\u2212 '+Math.abs(r))+')';
+  }
+  function fatorarSP(){
+    var S=parseInt($('sp-s').value,10), P=parseInt($('sp-p').value,10), out=$('sp-out');
+    if(isNaN(S)||isNaN(P)){out.innerHTML='<span style="color:var(--tinta-suave)">Preencha S e P.</span>';return;}
+    var mn=achaMN(S,P);
+    var html='<div class="eqx">x\u00b2 '+termo(S,'x')+termo(P,'')+'</div>';
+    if(!mn){ html+='<div class="passo">Não há dois números inteiros que somem '+S+' e multipliquem '+P+'.</div><div class="passo">Nesse caso, use a fórmula de Bhaskara.</div>'; out.innerHTML=html; return; }
+    html+='<div class="passo">Dois números que <b>somam '+S+'</b> e <b>multiplicam '+P+'</b>: <b>'+mn[0]+'</b> e <b>'+mn[1]+'</b></div>';
+    html+='<div class="passo">Forma fatorada:</div>';
+    html+='<div class="eqx" style="color:var(--vermelho)">'+fatorBin(mn[0])+fatorBin(mn[1])+'</div>';
+    out.innerHTML=html;
+  }
+  $('sp-btn').addEventListener('click',fatorarSP);
+
+  /* ---------- 2. Quiz de casos ---------- */
+  var casos=[
+    {e:'6x + 9', r:'comum'},
+    {e:'x\u00b2 \u2212 49', r:'dif'},
+    {e:'x\u00b2 + 10x + 25', r:'tqp'},
+    {e:'x\u00b2 + 7x + 12', r:'sp'},
+    {e:'4x\u00b2 \u2212 9', r:'dif'},
+    {e:'5x\u00b2 + 15x', r:'comum'},
+    {e:'x\u00b2 \u2212 8x + 16', r:'tqp'},
+    {e:'x\u00b2 \u2212 5x + 6', r:'sp'}
+  ];
+  var opsF=[{k:'comum',t:'Fator comum'},{k:'dif',t:'Diferença de quadrados'},{k:'tqp',t:'Trinômio quadrado perfeito'},{k:'sp',t:'Soma e produto'}];
+  var fqi=0, fqAcertos=0, fqResp=false;
+  function montarOpsF(){
+    var c=$('fq-opts');c.innerHTML='';
+    opsF.forEach(function(o){
+      var b=document.createElement('button');b.className='btn ghost';b.textContent=o.t;
+      b.addEventListener('click',function(){responderF(o.k);});
+      c.appendChild(b);
+    });
+  }
+  function mostraF(){
+    fqResp=false;
+    $('fq-exp').textContent=casos[fqi].e;
+    $('fq-fb').textContent='';$('fq-fb').className='fb';
+    $('fq-next').style.display='none';
+    $('fq-score').textContent='Acertos: '+fqAcertos+' de '+casos.length;
+  }
+  function nomeCaso(k){var o=opsF.filter(function(x){return x.k===k;})[0];return o?o.t:k;}
+  function responderF(k){
+    if(fqResp)return;fqResp=true;
+    var certo=casos[fqi].r, fb=$('fq-fb');
+    if(k===certo){fqAcertos++;fb.textContent='\u2713 Isso! O caso é "'+nomeCaso(certo)+'".';fb.className='fb ok';}
+    else{fb.textContent='\u2717 Na verdade é "'+nomeCaso(certo)+'".';fb.className='fb no';}
+    $('fq-score').textContent='Acertos: '+fqAcertos+' de '+casos.length;
+    if(fqi<casos.length-1)$('fq-next').style.display='inline-block';
+    else fb.textContent+=' \u2014 Fim!';
+  }
+  $('fq-next').addEventListener('click',function(){if(fqi<casos.length-1){fqi++;mostraF();}});
+
+  /* ---------- 3. Resolvedor por fatoração ---------- */
+  function resolverFat(){
+    var b=parseInt($('rf-b').value,10), c=parseInt($('rf-c').value,10), out=$('rf-out');
+    if(isNaN(b)||isNaN(c)){out.innerHTML='<span style="color:var(--tinta-suave)">Preencha b e c.</span>';return;}
+    var html='<div class="eqx">x\u00b2 '+termo(b,'x')+termo(c,'')+' = 0</div>';
+    if(c===0){
+      html+='<div class="passo">Como não há termo independente, coloco o x em evidência (fator comum):</div>';
+      html+='<div class="eqx">x \u00b7 (x '+(b>=0?'+ '+b:'\u2212 '+Math.abs(b))+') = 0</div>';
+      html+='<div class="passo">Produto nulo: x = 0 &nbsp; ou &nbsp; x '+(b>=0?'+ '+b:'\u2212 '+Math.abs(b))+' = 0</div>';
+      html+='<div style="text-align:center"><span class="res">x = 0 ou x = '+(-b)+'</span></div>';
+      out.innerHTML=html;return;
+    }
+    if(b===0){
+      var k=-c; // x^2 = k
+      if(c<0){ // x^2 - |c| = 0 -> dif de quadrados
+        var raiz=isq(-c);
+        html+='<div class="passo">Diferença de quadrados: x\u00b2 \u2212 '+(-c)+' = 0</div>';
+        if(raiz!==null){
+          html+='<div class="eqx">(x + '+raiz+')(x \u2212 '+raiz+') = 0</div>';
+          html+='<div style="text-align:center"><span class="res">x = '+(-raiz)+' ou x = '+raiz+'</span></div>';
+        }else{
+          html+='<div class="passo">x\u00b2 = '+(-c)+' \u2192 x = \u00b1\u221a'+(-c)+'</div>';
+          html+='<div style="text-align:center"><span class="res">x \u2248 \u00b1'+(Math.sqrt(-c).toFixed(2)).replace('.',',')+'</span></div>';
+        }
+      }else{ // x^2 + c = 0, c>0 -> sem raízes reais
+        html+='<div class="passo">x\u00b2 = '+(-c)+' (número negativo)</div>';
+        html+='<div style="text-align:center"><span class="res">Não tem raízes reais</span></div>';
+      }
+      out.innerHTML=html;return;
+    }
+    // completo: soma e produto (raízes r com r1+r2 = -b, r1*r2 = c)
+    var mn=achaMN(b,c); // m+n=b, m*n=c -> (x+m)(x+n); raízes -m,-n
+    if(!mn){
+      html+='<div class="passo">Não achei dois inteiros que somem '+b+' e multipliquem '+c+'.</div>';
+      html+='<div class="passo">Aqui o caminho é a fórmula de Bhaskara.</div>';
+      out.innerHTML=html;return;
+    }
+    var m=mn[0], n=mn[1];
+    html+='<div class="passo">Soma e produto: dois números que somam '+b+' e multiplicam '+c+' são <b>'+m+'</b> e <b>'+n+'</b>.</div>';
+    html+='<div class="eqx">'+fatorBin(m)+fatorBin(n)+' = 0</div>';
+    html+='<div class="passo">Produto nulo: cada fator igual a zero.</div>';
+    var r1=-m, r2=-n;
+    if(r1===r2) html+='<div style="text-align:center"><span class="res">x = '+r1+' (raiz dupla)</span></div>';
+    else html+='<div style="text-align:center"><span class="res">x = '+r1+' ou x = '+r2+'</span></div>';
+    out.innerHTML=html;
+  }
+  $('rf-btn').addEventListener('click',resolverFat);
+
+  /* ---------- 3. Fábrica de equações ---------- */
+  function fabricar(){
+    var r1=parseInt($('fe-r1').value,10), r2=parseInt($('fe-r2').value,10);
+    $('fe-r1v').textContent=r1; $('fe-r2v').textContent=r2;
+    // (x - r1)(x - r2) = x^2 - (r1+r2)x + r1 r2
+    function fatR(r){ if(r===0) return 'x'; return '(x '+(r>0?'\u2212 '+r:'+ '+Math.abs(r))+')'; }
+    var b=-(r1+r2), c=r1*r2;
+    var html='<div class="passo">Raízes escolhidas: x = '+r1+' e x = '+r2+'</div>';
+    html+='<div class="passo">Fatores (x menos cada raiz):</div>';
+    html+='<div class="eqx">'+fatR(r1)+fatR(r2)+' = 0</div>';
+    html+='<div class="passo">Multiplicando (produtos notáveis / distributiva):</div>';
+    html+='<div class="eqx" style="color:var(--vermelho)">x\u00b2 '+termo(b,'x')+termo(c,'')+' = 0</div>';
+    html+='<div class="passo">Confira: a soma das raízes é '+(r1+r2)+' e o produto é '+c+'. Bate com \u2212b e c!</div>';
+    $('fe-out').innerHTML=html;
+  }
+  $('fe-r1').addEventListener('input',fabricar);
+  $('fe-r2').addEventListener('input',fabricar);
+
+  /* ---------- reveal + nav ---------- */
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var links={};document.querySelectorAll('.menu a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var navio=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){
+    Object.keys(links).forEach(function(k){links[k].classList.remove('on');});
+    if(links[e.target.id])links[e.target.id].classList.add('on');}});},{rootMargin:'-45% 0px -50% 0px'});
+  ['produtos','fatoracao','equacoes'].forEach(function(id){var s=$(id);if(s)navio.observe(s);});
+
+  /* init */
+  areaSVG();expandir();fatorarSP();montarOpsF();mostraF();resolverFat();fabricar();
+})();
+</script>
+</body>
+</html>
